@@ -1,0 +1,56 @@
+# Week 4: operate it
+
+Sessions 16–20, Dec 22–30. Dec 24–25 are off.
+
+Nothing new gets added to the app this week. You learn to debug it, change it safely, and rebuild it from nothing.
+
+## Session 16 · Tue Dec 22 · A debugging method
+
+- **Learn:** One fixed order: `get` → `describe` → events → `logs` (and `--previous`) → `exec` or `debug` → endpoints. Work outward from the symptom and never guess.
+- **Build:** Write `RUNBOOK.md`, one page. For each of the seven finish-line failures: the symptom, the first command, the usual causes. You write it; Claude only pokes holes. Then use `kubectl debug` on a pod whose image has no shell.
+- **Break it:** Claude injects three faults and you work from the runbook alone. Fix the runbook wherever it let you down.
+- **ECS:** `describe` and events are service events plus a stopped task's `stoppedReason`. `kubectl exec` is ECS Exec. Logs come from the node, not from CloudWatch.
+- **Done when:** The runbook got you through three faults without improvising.
+
+## Session 17 · Wed Dec 23 · Rollouts and scaling
+
+- **Learn:** `maxSurge` and `maxUnavailable`. How readiness gates a rollout. The HorizontalPodAutoscaler in one picture.
+- **Build:** Tune the strategy on `api` and roll out under a `curl` loop; the target is zero failed requests. Roll out a version that fails readiness, watch it stall, and roll back. Enable metrics-server, read `kubectl top`, add a CPU-based HPA, and trigger it with load.
+- **Break it:** Set `maxUnavailable: 100%` and count the dropped requests. Remove the CPU request and watch the HPA target go `<unknown>`.
+- **ECS:** `minimumHealthyPercent` and `maximumPercent` are these two knobs. The HPA is target-tracking auto scaling. Where it breaks: a stalled rollout is like a tripped deployment circuit breaker, but Kubernetes does not roll back on its own.
+- **Done when:** You can do a rollout with zero dropped requests, and a rollback, from memory.
+
+## Review · Dec 26–27 · 1 hour
+
+Reread `RUNBOOK.md`. Answer ten drill questions from any week.
+
+## Session 18 · Mon Dec 28 · Helm basics (slack)
+
+- **Learn:** A chart is templated manifests plus values. A release is one installed copy. Helm adds no new kinds of object; it renders YAML you can already read.
+- **Build:** Run `helm template` on a public Redis chart and find the objects you know in the output. Install it, change a value, `helm upgrade`, `helm rollback`. Then write a minimal chart for `api`: a Deployment and a Service, with image tag and replica count as values.
+- **Break it:** Pass a value that renders invalid YAML, and catch it with `helm lint` and `helm template` before it reaches the cluster.
+- **ECS:** No equivalent. The closest thing you know is a Terraform module: inputs go in, resources come out, with release history in place of state.
+- **Done when:** You can read a rendered chart and say what each object is for.
+
+## Session 19 · Tue Dec 29 · EKS on paper; capstone rehearsal (slack)
+
+- **Learn (60 min, nothing to build):** What EKS runs for you and what stays yours. The VPC CNI gives a pod a VPC address, like `awsvpc`. The AWS Load Balancer Controller turns an Ingress into an ALB. Pod Identity is the task role. The EBS CSI driver turns a PVC into an EBS volume. Node choices: managed node groups, Fargate, Auto Mode. You fill in an ECS → Kubernetes → EKS table from memory.
+- **Rehearsal (60 min):** Delete the cluster and rebuild the app from an empty directory with notes allowed. Write down every place you had to look something up. That list is tonight's drill.
+- **Done when:** The table is filled in and the lookup list is short enough to close by tomorrow.
+
+## Session 20 · Wed Dec 30 · Capstone
+
+- **Part 1 (75 min):** Empty cluster, empty directory, no notes. Deploy `web`, `api`, and Redis with a ConfigMap, a Secret, probes, a PVC, and an Ingress. Roll out a new `api` version and roll it back.
+- **Part 2 (30 min):** Claude injects five faults. You find, fix, and explain each.
+- **Part 3 (15 min):** Retro. Pick what comes next from the after-day-30 list.
+- **Pass:** The app serves through the Ingress, and at least 4 of 5 faults are fixed with the cause explained.
+
+## Drill set
+
+- The debugging order, start to finish.
+- For each of the seven failures: the first command you run.
+- `maxSurge` vs. `maxUnavailable`.
+- What stops a bad rollout from taking down the old pods?
+- Why does an HPA show `<unknown>`?
+- Helm: chart vs. release vs. values. How do you see what a chart will create before installing it?
+- ECS → Kubernetes: task, task definition, service, target group, listener rule, task role.

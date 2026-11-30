@@ -1,0 +1,113 @@
+# Kubernetes in 30 days
+
+Dec 1 – Dec 30, 2026. Twenty 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
+
+## Finish line
+
+On Dec 30, starting from an empty cluster and working without notes, you can:
+
+- deploy a small app (`web`, `api`, Redis) with a ConfigMap, a Secret, health probes, persistent storage, and an Ingress
+- roll out a new version and roll it back
+- diagnose these failures: Pending, ImagePullBackOff, CrashLoopBackOff, OOMKilled, Running but not Ready, a Service with no endpoints, and an Ingress returning 404, 502, or 503
+
+## Rules
+
+1. You type every manifest, Dockerfile, and command. Claude gives the goal and the fields to look up.
+2. When Claude writes something, it is about 15 lines at most, and you walk through it together line by line before it is applied.
+3. One new concept per session. Nothing is added that the finish line doesn't need.
+4. Each week ends with a gate, and the next week doesn't start until it is passed. You can relax this at any time; misses then carry forward in PROGRESS.md.
+5. Everything runs on this laptop. No cloud accounts and no work systems.
+
+## How a session runs
+
+| Block | Minutes | What happens |
+|---|---|---|
+| Drill | 10 | Five from-memory questions on everything so far, weighted toward earlier misses |
+| Learn | 25 | One concept, mapped to its ECS equivalent. You explain it back. |
+| Build | 60 | You type, and you review it together before applying. Break at the midpoint. |
+| Break it | 15 | Break what you just built and read the symptoms |
+| Log | 10 | Three lines in PROGRESS.md: what stuck, what didn't, what to drill next |
+
+A session splits into two 1-hour sittings at the Build midpoint.
+
+A drill miss goes on the "Open weak spots" list in PROGRESS.md and stays there until you answer it correctly in two separate sessions.
+
+## Gates
+
+A gate is a break/fix lab: Claude injects five faults into something you built, and you find, fix, and explain each one.
+
+- **Pass:** at least 4 of 5 faults fixed with the cause explained, and at least 8 of 10 on a from-memory drill.
+- **Allowed:** `kubectl explain` and `--help`. Notes and web search are not.
+- **If you don't pass:** the next session re-drills the misses and the calendar slides. Sessions 18 and 19 are the slack. They sit outside the finish line and are dropped first.
+
+## Calendar
+
+### Week 1: containers and Linux networking — [weeks/week-1.md](weeks/week-1.md)
+
+| # | Date | Topic |
+|---|---|---|
+| 1 | Tue Dec 1 | What a container is: namespaces and cgroups |
+| 2 | Wed Dec 2 | Images and layers; write `api` v0 |
+| 3 | Thu Dec 3 | Network namespaces, veth pairs, bridges |
+| 4 | Fri Dec 4 | NAT, published ports, DNS |
+| – | Dec 5–6 | Review (1 hour) |
+| 5 | Mon Dec 7 | **Gate 1**, then first cluster |
+
+### Week 2: Pods, Deployments, Services — [weeks/week-2.md](weeks/week-2.md)
+
+| # | Date | Topic |
+|---|---|---|
+| 6 | Tue Dec 8 | Cluster anatomy and `kubectl` |
+| 7 | Wed Dec 9 | Pods in depth |
+| 8 | Thu Dec 10 | Deployments |
+| 9 | Fri Dec 11 | Services and DNS |
+| – | Dec 12–13 | Review (1 hour) |
+| 10 | Mon Dec 14 | **Gate 2**, then write `web` |
+
+### Week 3: config, health, storage, ingress — [weeks/week-3.md](weeks/week-3.md)
+
+| # | Date | Topic |
+|---|---|---|
+| 11 | Tue Dec 15 | ConfigMaps and Secrets |
+| 12 | Wed Dec 16 | Probes |
+| 13 | Thu Dec 17 | Storage |
+| 14 | Fri Dec 18 | Ingress |
+| – | Dec 19–20 | Review (1 hour) |
+| 15 | Mon Dec 21 | **Gate 3** |
+
+### Week 4: operate it — [weeks/week-4.md](weeks/week-4.md)
+
+| # | Date | Topic |
+|---|---|---|
+| 16 | Tue Dec 22 | A debugging method; write your runbook |
+| 17 | Wed Dec 23 | Rollouts and scaling |
+| – | Dec 24–25 | Off |
+| – | Dec 26–27 | Review (1 hour) |
+| 18 | Mon Dec 28 | Helm basics (slack) |
+| 19 | Tue Dec 29 | EKS on paper; capstone rehearsal (slack) |
+| 20 | Wed Dec 30 | **Capstone** |
+
+## Setup
+
+Checked on Nov 30:
+
+- Already installed: `docker`, `colima` 0.10.3, `kubectl` 1.37, `minikube` 1.39, `helm` 4.3. Nothing else is needed.
+- Colima's VM is set to 2 CPUs and 4 GiB. Session 1 resizes it to 4 CPUs and 8 GiB.
+- An older minikube profile named `minikube` exists from earlier one-off work. It is left alone; this plan uses its own profile named `learn`.
+
+## Layout
+
+```
+PLAN.md        this page
+weeks/         one file per week: sessions, drill set, gate
+PROGRESS.md    open weak spots, gate results, session log
+CLAUDE.md      the working rules; Claude loads it when a session starts in this directory
+labs/          week 1 scratch notes (from Session 1)
+app/           api and web source (from Session 2)
+manifests/     your manifests (from Session 6)
+RUNBOOK.md     your debugging runbook (Session 16)
+```
+
+## After day 30
+
+Left out on purpose: RBAC and ServiceAccounts, NetworkPolicy, Jobs and CronJobs, DaemonSets, Gateway API, Kustomize, operators, service mesh, GitOps, and building a real EKS cluster.
