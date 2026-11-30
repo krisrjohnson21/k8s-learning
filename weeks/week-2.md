@@ -15,7 +15,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 ## Session 7 · Wed Dec 9 · Pods in depth
 
 - **Learn:** A pod is one network namespace shared by its containers. Labels and selectors. Restart policy. Requests and limits.
-- **Build:** Add a second container to the pod and prove with week 1's tools that both share one IP and `localhost`. Add labels and query with `-l`. Set requests and limits and find the cgroup values on the node.
+- **Build:** Add a second container to the pod and prove with week 1's tools that both share one IP and `localhost`. Add labels and query with `-l`. Set requests and limits and read them back with `describe`.
 - **Break it:** A bad image tag (ImagePullBackOff), a command that exits (CrashLoopBackOff), and a limit that is too low (OOMKilled). Read each from `describe` and `logs --previous`.
 - **ECS:** A multi-container task sharing one ENI. `memoryReservation` and `memory` are request and limit. Where it breaks: Kubernetes restarts the container in place, while ECS replaces the whole task.
 - **Done when:** You can identify those three failures from `kubectl get pods` alone and say where to look next.
@@ -30,11 +30,11 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 
 ## Session 9 · Fri Dec 11 · Services and DNS
 
-- **Learn:** A Service is a stable virtual IP and DNS name in front of a changing set of pods, chosen by label. ClusterIP vs. NodePort. kube-proxy implements it with the same DNAT you wrote in Session 4.
-- **Build:** Deploy Redis (no storage yet) with a Service, and point `api` at it by name. Add a ClusterIP Service for `api` and curl it from a throwaway pod. Add a NodePort and reach it from the laptop. Find the NAT rules kube-proxy wrote on the node.
+- **Learn:** A Service is a stable virtual IP and DNS name in front of a changing set of pods, chosen by label. ClusterIP vs. NodePort. It works by port forwarding on every node, the same idea as `-p` in Session 4.
+- **Build:** Deploy Redis (no storage yet) with a Service, and point `api` at it by name. Add a ClusterIP Service for `api` and curl it from a throwaway pod. Add a NodePort and reach it from the laptop.
 - **Break it:** Change one character in the Service selector (no endpoints). Set the wrong `targetPort` (connection refused).
-- **ECS:** Close to a Service Connect name plus a target group. Where it breaks: there is no load balancer anywhere, only NAT rules on every node.
-- **Done when:** You can explain everything between `curl api` in one pod and the response: DNS, virtual IP, NAT, pod IP.
+- **ECS:** Close to a Service Connect name plus a target group. Where it breaks: there is no load balancer anywhere, only forwarding rules on every node.
+- **Done when:** You can explain everything between `curl api` in one pod and the response: DNS, virtual IP, forwarding, pod IP.
 
 ## Review · Dec 12–13 · 1 hour
 
