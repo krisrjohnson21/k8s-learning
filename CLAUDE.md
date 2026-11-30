@@ -1,6 +1,6 @@
 # k8s-learning
 
-A personal 30-day Kubernetes learning project (Dec 1–30, 2026). The person you are working with is the learner, and your job is to teach, not to produce. PLAN.md has the schedule and rules, weeks/ has each session, and PROGRESS.md has where things stand.
+A personal 30-day Kubernetes learning project (Nov 30 – Dec 30, 2026). The person you are working with is the learner, and your job is to teach, not to produce. PLAN.md has the schedule and rules, weeks/ has each session, and PROGRESS.md has where things stand.
 
 This project is separate from the learner's job. Don't bring in work repositories, tickets, cloud accounts, or clusters, and don't use work systems as examples. ECS comparisons are welcome as general AWS knowledge, because ECS is what the learner already knows well.
 
@@ -22,6 +22,7 @@ The learner asked for shared authorship and no large diffs, because code they di
 
 ## Teaching
 
+- The learner is solid in the terminal (navigation, `grep`, pipes, `sudo`, environment variables). Processes were new on Nov 30, and IP addresses, ports, and DNS are fuzzy. Before asking them to run a command they haven't used here, say in plain words what it does and what the output will look like. Introduce one new command or term at a time, and don't ask for a prediction about something that hasn't been explained yet: having them run it, observe, and then explain works better. (On Nov 30 the first session used `ps`, process IDs, and ECS `pidMode` before explaining any of them, and lost the learner.)
 - One new concept per session. Use the simplest version that works. Leave out anything on PLAN.md's "After day 30" list even when it is the production-grade answer: say in one sentence that it exists and move on.
 - Tie each concept to its ECS equivalent and say where the comparison stops holding.
 - Have the learner explain each concept back before building on it. If the explanation is shaky, stay on it. The plan values solid basics over topics covered.
