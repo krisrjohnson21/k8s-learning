@@ -1,6 +1,6 @@
 # Kubernetes in 30 days
 
-Dec 1 – Dec 30, 2026. Twenty 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
+Nov 30 – Dec 30, 2026. Twenty-one 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
 
 ## Finish line
 
@@ -42,16 +42,19 @@ A gate is a break/fix lab: Claude injects five faults into something you built, 
 
 ## Calendar
 
-### Week 1: containers and Linux networking — [weeks/week-1.md](weeks/week-1.md)
+### Week 1: containers and basic networking — [weeks/week-1.md](weeks/week-1.md)
 
 | # | Date | Topic |
 |---|---|---|
-| 1 | Tue Dec 1 | What a container is: namespaces and cgroups |
-| 2 | Wed Dec 2 | Images and layers; write `api` v0 |
-| 3 | Thu Dec 3 | Network namespaces, veth pairs, bridges |
-| 4 | Fri Dec 4 | NAT, published ports, DNS |
+| 1 | Mon Nov 30 | A container is a process: namespaces (done) |
+| 2 | Tue Dec 1 | Limits; IP addresses, ports, `localhost` |
+| 3 | Wed Dec 2 | Images and layers; write `api` v0 |
+| 4 | Thu Dec 3 | Container networking and published ports |
+| 5 | Fri Dec 4 | DNS and names; `api` + Redis |
 | – | Dec 5–6 | Review (1 hour) |
-| 5 | Mon Dec 7 | **Gate 1**, then first cluster |
+| G1 | Mon Dec 7 | **Gate 1**, then first cluster |
+
+Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking.
 
 ### Week 2: Pods, Deployments, Services — [weeks/week-2.md](weeks/week-2.md)
 
@@ -92,7 +95,7 @@ A gate is a break/fix lab: Claude injects five faults into something you built, 
 Checked on Nov 30:
 
 - Already installed: `docker`, `colima` 0.10.3, `kubectl` 1.37, `minikube` 1.39, `helm` 4.3. Nothing else is needed.
-- Colima's VM is set to 2 CPUs and 4 GiB. Session 1 resizes it to 4 CPUs and 8 GiB.
+- Colima's VM runs with 4 CPUs and 8 GiB (resized in Session 1).
 - An older minikube profile named `minikube` exists from earlier one-off work. It is left alone; this plan uses its own profile named `learn`.
 
 ## Layout
