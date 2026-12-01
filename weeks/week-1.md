@@ -13,7 +13,7 @@ Keep two terminal tabs open all week: one on the Mac, and one inside the Colima 
 - **Covered:** Program vs. process. PIDs and `ps`. A container's process shows up in the host's process list. Private views, called namespaces: PID, UTS (hostname), and mount (files). One shared kernel. `unshare` makes a namespace with no Docker involved.
 - **Held over:** Limits. They open Session 2.
 
-## Session 2 · Tue Dec 1 · Limits, then addresses and ports
+## Session 2 · Tue Dec 1 · Limits, then addresses and ports (done)
 
 Part 1, about 45 minutes:
 

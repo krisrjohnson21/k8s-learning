@@ -47,7 +47,7 @@ A gate is a break/fix lab: Claude injects five faults into something you built, 
 | # | Date | Topic |
 |---|---|---|
 | 1 | Mon Nov 30 | A container is a process: namespaces (done) |
-| 2 | Tue Dec 1 | Limits; IP addresses, ports, `localhost` |
+| 2 | Tue Dec 1 | Limits; IP addresses, ports, `localhost` (done) |
 | 3 | Wed Dec 2 | Images and layers; write `api` v0 |
 | 4 | Thu Dec 3 | Container networking and published ports |
 | 5 | Fri Dec 4 | DNS and names; `api` + Redis |
