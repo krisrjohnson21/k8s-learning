@@ -4,12 +4,15 @@
 
 Anything missed in a drill or a gate. An item stays here until it is answered correctly in two separate sessions.
 
-- What is a PID namespace, in one sentence? (Nov 30: first compared to an ECS service. Dec 1: correct, 1 of 2. Dec 2: described it correctly but called the feature "isolation"; the word "namespace" didn't come. Still 1 of 2.)
-- What does the image bring, what does Docker do, and what does the host bring? Image: files. Docker: the tool that asks the kernel for namespaces and handles names, start, and stop. Host: the kernel, which does the isolating. (Dec 1: shared kernel was right; gave the image Docker's job. Dec 1 afternoon: recited all three correctly, but didn't connect `alpine` in a `docker run` command to "the image," and named only the image as missing from the `unshare` experiment. Not counted. Dec 2: asked where `web`'s nginx program came from, answered "Docker"; the Docker and kernel parts were right. Ask it as an application question.)
-- Which command shows why a container died, and where in its output? `docker inspect <name>`, the `State` block, `OOMKilled`. (Dec 2: knew 137, OOM, and the State block, but not the command.)
-- What does it mean for a server to listen on `0.0.0.0`, compared with `127.0.0.1`? If it listens only on `127.0.0.1`, what does a caller using the machine's other address get? All of this machine's addresses vs. localhost only; "connection refused." (Dec 2: read `0.0.0.0` as "reachable from anywhere on the internet," as in a security group's `0.0.0.0/0`. Got which `curl` would fail, not the error. Added at the learner's request.)
+- What does the image bring, what does Docker do, and what does the host bring? Image: files. Docker: the tool that asks the kernel for namespaces and handles names, start, and stop. Host: the kernel, which does the isolating. (Dec 1: shared kernel was right; gave the image Docker's job. Dec 1 afternoon: recited all three correctly, but didn't connect `alpine` in a `docker run` command to "the image," and named only the image as missing from the `unshare` experiment. Not counted. Dec 2: asked where `web`'s nginx program came from, answered "Docker"; the Docker and kernel parts were right. Dec 3: tied `nginx` in the command to the image, and the kernel part was right; gave Docker's part as "provides the image" and needed a nudge to reach "Docker asks the kernel." Not counted. Ask it as an application question.)
+- Which command shows why a container died, and where in its output? `docker inspect <name>`, the `State` block, `OOMKilled`. (Dec 2: knew 137, OOM, and the State block, but not the command. Dec 3: correct, 1 of 2.)
+- What does it mean for a server to listen on `0.0.0.0`, compared with `127.0.0.1`? If it listens only on `127.0.0.1`, what does a caller using the machine's other address get? All of this machine's addresses vs. localhost only; "connection refused." (Dec 2: read `0.0.0.0` as "reachable from anywhere on the internet," as in a security group's `0.0.0.0/0`. Got which `curl` would fail, not the error. Added at the learner's request. Dec 3: got "connection refused" but wasn't sure of it; said `0.0.0.0` allows access "from" any address, then corrected it to "which of the machine's own addresses the server answers on" when asked. Not counted, at the learner's request.)
+- You type `curl localhost:8080` in the Mac tab, in the VM tab, and inside a container. What does `localhost` refer to each time, and whose `127.0.0.1` does a server inside a container listen on? The place you are typing: the Mac, the VM, or that container. Every network namespace has its own `127.0.0.1`. (Dec 3: said `localhost` in the VM tab meant `api`, and that `127.0.0.1` "is on my Mac, not the VM." Added because the learner called "the machine" still shaky.)
+- You rebuild an image and the running container still serves the old code. Why, and what do you do? A container keeps the image it started from, so stop it and run a new one; no new tag is needed. (Dec 3: guessed a new tag such as `api:v1` was needed, and had to be told `docker stop` then `docker run`. Later said a container showing an image ID "pins a digest, not a tag"; every container holds its image by ID, and Docker shows the ID once the tag has moved on.)
 
 Cleared on Dec 2 (correct in two separate sessions): two PIDs for one process; a container is not a separate machine; the UTS and mount namespaces.
+
+Cleared on Dec 3: the PID namespace, named without prompting.
 
 ## Gates
 
@@ -23,6 +26,14 @@ Cleared on Dec 2 (correct in two separate sessions): two PIDs for one process; a
 ## Session log
 
 Newest first. Three lines per session: what stuck, what didn't, what to drill next.
+
+### Session 4 · Thu Dec 3 · Container networking
+
+- **Stuck:** Publishing a port, which the learner named as what stuck best, along with reading `docker logs`: `-p HOST:CONTAINER` has Docker hold a port on the VM and forward it to a port in the container (wrote `-p8081:80` unaided). Each container has its own network namespace, with its own address, ports, and `localhost`, so two containers can both listen on the same port number. A tag is a label that can move, and a digest can't. Read "empty reply" correctly as accepted, then nothing.
+- **Didn't, at first:** "The machine" is still shaky, by the learner's own account: said `localhost` in the VM tab meant `api`, said `127.0.0.1` lives on the Mac, and read `127.0.0.1` in a log line as `172.17.0.1`. After a rebuild, guessed that new code needed a new tag rather than a new container. In the drill, gave Docker's job as "provides the image."
+- **Next:** Drill the five open weak spots as application questions, starting with the two added today (what `localhost` means where you are typing; rebuild, then new container). Add refused vs. timed out vs. empty reply. Session 5 is DNS and names.
+
+Lab notes: the `api` image has Python but no `curl`; the nginx image has `curl` and `bash`, so `web` is the container to `curl` from. Container addresses (`172.17.0.x`) are reachable from the VM only, and Colima forwards published ports from the Mac's `localhost` to the VM. The held-over experiment was rebuilt on the day with a temporary `/healthz` change, because Session 3's `api` container had run with `--rm` and was gone.
 
 ### Session 3 · Wed Dec 2 · Images
 

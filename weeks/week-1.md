@@ -38,8 +38,9 @@ Part 2, about 75 minutes:
 - **ECS:** Same images, same registries. `image:tag` in a container definition becomes `image:tag` in a pod spec.
 - **Done when:** You can say which layers a Dockerfile change will rebuild, and why the image runs on a host with a different Linux distribution.
 
-## Session 4 · Thu Dec 3 · Container networking
+## Session 4 · Thu Dec 3 · Container networking (done)
 
+- **Changed on the day:** Session 3's `api` container was gone (it ran with `--rm`), so the held-over experiment was rebuilt with a temporary `/healthz` change and a rebuild to the same tag. Break it also covered `api` listening on `127.0.0.1` behind a correct `-p`. Nothing is held over.
 - **First, held over from Session 3 (about 15 minutes):** `curl /hits` on the `api` container left running from the first build, and work out why it fails. Then tag vs. digest.
 - **Learn:** Each container gets a network namespace: its own IP address, its own ports, and its own `localhost`. Containers on one host are joined by a virtual switch. `-p` forwards a port on the host to a port in a container.
 - **Build:** Find a container's IP address. Run two containers that both listen on port 80, with no conflict. Show that `localhost` inside a container means that container. Reach a container from the VM by its address, and from the Mac through a published port.
