@@ -29,8 +29,9 @@ Part 2, about 75 minutes:
 - **ECS:** `containerPort` in a task definition is the port the program listens on.
 - **Done when:** You can say what an IP address, a port, and `localhost` each refer to, and what happens to a process that exceeds its memory limit.
 
-## Session 3 · Wed Dec 2 · Images
+## Session 3 · Wed Dec 2 · Images (done)
 
+- **Held over:** Tag vs. digest, and a running container keeping the image it started from. They open Session 4.
 - **Learn:** An image is a stack of read-only layers plus config. A container is an image plus one writable layer. A tag can move; a digest cannot.
 - **Build:** Pick the app language (whichever you are fastest in). Write `api` v0: an HTTP server with `/healthz` and `/hits` (an in-memory counter), under 40 lines. Write its Dockerfile, build it, run it, and read `docker history`.
 - **Break it:** Change one source line and see which layers rebuild. Then reorder the Dockerfile so the cache is wasted, and fix it.
@@ -39,6 +40,7 @@ Part 2, about 75 minutes:
 
 ## Session 4 · Thu Dec 3 · Container networking
 
+- **First, held over from Session 3 (about 15 minutes):** `curl /hits` on the `api` container left running from the first build, and work out why it fails. Then tag vs. digest.
 - **Learn:** Each container gets a network namespace: its own IP address, its own ports, and its own `localhost`. Containers on one host are joined by a virtual switch. `-p` forwards a port on the host to a port in a container.
 - **Build:** Find a container's IP address. Run two containers that both listen on port 80, with no conflict. Show that `localhost` inside a container means that container. Reach a container from the VM by its address, and from the Mac through a published port.
 - **Break it:** Publish the wrong port. `curl localhost` from one container expecting to reach another. Diagnose each.
