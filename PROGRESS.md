@@ -4,11 +4,12 @@
 
 Anything missed in a drill or a gate. An item stays here until it is answered correctly in two separate sessions.
 
-- Why can one process have two different PIDs? (Nov 30: first guess was CPU threads. Dec 1: correct, 1 of 2.)
-- Is a container a separate machine? How would you show it isn't? (Nov 30: first guess was "a fresh machine," before the `sleep` and `kill` experiment. Dec 1: correct, 1 of 2.)
-- What is a PID namespace, in one sentence? (Nov 30: first compared to an ECS service. Dec 1: correct, 1 of 2.)
-- Besides PID, name the other two namespaces from Session 1 and what each hides: UTS (hostname) and mount (files). (Dec 1: answered "systemd and nginx," which are processes.)
-- What does the image bring, what does Docker do, and what does the host bring? Image: files. Docker: the tool that asks the kernel for namespaces and handles names, start, and stop. Host: the kernel, which does the isolating. (Dec 1: shared kernel was right; gave the image Docker's job.)
+- What is a PID namespace, in one sentence? (Nov 30: first compared to an ECS service. Dec 1: correct, 1 of 2. Dec 2: described it correctly but called the feature "isolation"; the word "namespace" didn't come. Still 1 of 2.)
+- What does the image bring, what does Docker do, and what does the host bring? Image: files. Docker: the tool that asks the kernel for namespaces and handles names, start, and stop. Host: the kernel, which does the isolating. (Dec 1: shared kernel was right; gave the image Docker's job. Dec 1 afternoon: recited all three correctly, but didn't connect `alpine` in a `docker run` command to "the image," and named only the image as missing from the `unshare` experiment. Not counted. Dec 2: asked where `web`'s nginx program came from, answered "Docker"; the Docker and kernel parts were right. Ask it as an application question.)
+- Which command shows why a container died, and where in its output? `docker inspect <name>`, the `State` block, `OOMKilled`. (Dec 2: knew 137, OOM, and the State block, but not the command.)
+- What does it mean for a server to listen on `0.0.0.0`, compared with `127.0.0.1`? If it listens only on `127.0.0.1`, what does a caller using the machine's other address get? All of this machine's addresses vs. localhost only; "connection refused." (Dec 2: read `0.0.0.0` as "reachable from anywhere on the internet," as in a security group's `0.0.0.0/0`. Got which `curl` would fail, not the error. Added at the learner's request.)
+
+Cleared on Dec 2 (correct in two separate sessions): two PIDs for one process; a container is not a separate machine; the UTS and mount namespaces.
 
 ## Gates
 
@@ -22,6 +23,14 @@ Anything missed in a drill or a gate. An item stays here until it is answered co
 ## Session log
 
 Newest first. Three lines per session: what stuck, what didn't, what to drill next.
+
+### Session 3 · Wed Dec 2 · Images
+
+- **Stuck:** An image is read-only layers of files plus a start-up note; a container is an image plus its own thin writable layer, which is deleted with the container. Each Dockerfile instruction makes one layer. A changed step rebuilds itself and every step after it, so dependencies go before source code. An image brings a distribution's files and uses the host's kernel (Debian files on an Ubuntu VM, same `uname -r`).
+- **Didn't, at first:** In the drill, said the nginx program "came from Docker" and called the namespace feature "isolation." Read `0.0.0.0` as "reachable from the internet." Took the top row of `docker history` for `FROM` (the list is newest first). Put the rerun of an unchanged `pip install` down to the cache being 11 hours old. Images still feel "a tiny bit shaky" by the learner's own account.
+- **Next:** Drill the four open weak spots, asking about images as application questions. Held over to open Session 4: tag vs. digest, and why the still-running `api` container has no `/hits` (a container keeps the image it started from).
+
+App notes: `api` is Python with Flask, in `app/api/`. At the learner's request, Claude supplies app code in small pieces with a line-by-line walkthrough and the learner types it. Dockerfiles stay learner-written from hints.
 
 ### Session 2 · Tue Dec 1 · Limits, then addresses and ports
 
