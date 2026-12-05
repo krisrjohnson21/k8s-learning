@@ -48,17 +48,18 @@ Part 2, about 75 minutes:
 - **ECS:** `awsvpc` mode gives each task its own network namespace with a real VPC address. `portMappings` in bridge mode are `-p`. A Kubernetes pod is one network namespace shared by its containers.
 - **Done when:** For any `curl`, you can say what `localhost` refers to, and you can explain why two containers can both use port 80.
 
-## Session 5 · Fri Dec 4 · DNS and names
+## Session 5 · Sat Dec 5 · DNS and names (done)
 
+- **Changed on the day:** Moved from Fri Dec 4 and run in two sittings. Break it covered the wrong network and the wrong port. The misspelled name was described (it gives the same symptom as the wrong network) but not run, so it is held over to the review.
 - **Learn:** DNS turns a name into an IP address. A program looks a name up by asking the server listed in `/etc/resolv.conf`. Docker runs a small DNS server for containers that share a user-defined network.
 - **Build:** Look up a public name and read the answer. Create a network, run `api` and Redis on it, and move `/hits` into Redis, reached by name.
 - **Break it:** Put a container on the wrong network. Misspell the name. Point at the wrong port. Tell "the name didn't resolve" apart from "it resolved, but nothing is listening."
 - **ECS:** Service Connect and Cloud Map are this lookup. In Kubernetes it is CoreDNS, and every Service gets a name.
 - **Done when:** Given a failed connection, you can say whether the name, the address, or the port is at fault.
 
-## Review · Dec 5–6 · 1 hour
+## Review · Sun Dec 6 · 1 hour
 
-Explain from memory what a container is and how you would prove it. Trace `curl api:8080` from the name to the process. Redo every open weak spot.
+Explain from memory what a container is and how you would prove it. Trace `curl api:8080` from the name to the process. Redo every open weak spot. Held over from Session 5: misspell a container's name in a lookup and read the symptom.
 
 ## Gate 1 · Mon Dec 7 · then first cluster
 
