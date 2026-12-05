@@ -50,11 +50,11 @@ A gate is a break/fix lab: Claude injects five faults into something you built, 
 | 2 | Tue Dec 1 | Limits; IP addresses, ports, `localhost` (done) |
 | 3 | Wed Dec 2 | Images and layers; write `api` v0 (done) |
 | 4 | Thu Dec 3 | Container networking and published ports (done) |
-| 5 | Fri Dec 4 | DNS and names; `api` + Redis |
-| – | Dec 5–6 | Review (1 hour) |
+| 5 | Sat Dec 5 | DNS and names; `api` + Redis (done) |
+| – | Sun Dec 6 | Review (1 hour) |
 | G1 | Mon Dec 7 | **Gate 1**, then first cluster |
 
-Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking.
+Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking. Session 5 slid from Fri Dec 4 to Sat Dec 5, so the review moves to Sun Dec 6. Gate 1 stays on Mon Dec 7.
 
 ### Week 2: Pods, Deployments, Services — [weeks/week-2.md](weeks/week-2.md)
 
