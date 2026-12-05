@@ -1,7 +1,8 @@
 from flask import Flask
+import redis
 
 app = Flask(__name__)
-hits = 0
+r = redis.Redis(host='hitcount', port=6379)
 
 @app.get('/healthz')
 def healthz():
@@ -9,14 +10,12 @@ def healthz():
 
 @app.get('/hits')
 def get_hits():
-    global hits
-    hits += 1
+    hits = r.incr('hits')
     return f"hits: {hits}\n"
 
 @app.get('/reset')
 def reset_hits():
-    global hits
-    hits = 0
+    r.set('hits', 0)
     return "hits reset\n"
 
 if __name__ == '__main__':
