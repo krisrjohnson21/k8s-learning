@@ -1,6 +1,6 @@
 # Week 4: operate it
 
-Sessions 16–20, Dec 23–30. Dec 24–25 are off. Session 18 was dropped on Dec 8, when the calendar moved back a day.
+Sessions 16–20, Dec 23–30. Dec 24–25 are off. Session 18 (Helm) runs on Sat Dec 26, ahead of Session 17, so that no other date moves.
 
 Nothing new gets added to the app this week. You learn to debug it, change it safely, and rebuild it from nothing.
 
@@ -12,6 +12,19 @@ Nothing new gets added to the app this week. You learn to debug it, change it sa
 - **ECS:** `describe` and events are service events plus a stopped task's `stoppedReason`. `kubectl exec` is ECS Exec. Logs come from the node, not from CloudWatch.
 - **Done when:** The runbook got you through three faults without improvising.
 
+## Session 18 · Sat Dec 26 · Helm basics (slack)
+
+- **Changed on Dec 8:** Moved to Sat Dec 26, ahead of Session 17. It builds only on Deployments and Services.
+- **Learn:** A chart is templated manifests plus values. A release is one installed copy. Helm adds no new kinds of object; it renders YAML you can already read.
+- **Build:** Run `helm template` on a public Redis chart and find the objects you know in the output. Install it, change a value, `helm upgrade`, `helm rollback`. Then write a minimal chart for `api`: a Deployment and a Service, with image tag and replica count as values.
+- **Break it:** Pass a value that renders invalid YAML, and catch it with `helm lint` and `helm template` before it reaches the cluster.
+- **ECS:** No equivalent. The closest thing you know is a Terraform module: inputs go in, resources come out, with release history in place of state.
+- **Done when:** You can read a rendered chart and say what each object is for.
+
+## Review · Sun Dec 27 · 1 hour
+
+Reread `RUNBOOK.md`. Answer ten drill questions from any week.
+
 ## Session 17 · Mon Dec 28 · Rollouts and scaling
 
 - **Learn:** `maxSurge` and `maxUnavailable`. How readiness gates a rollout. The HorizontalPodAutoscaler in one picture.
@@ -19,18 +32,6 @@ Nothing new gets added to the app this week. You learn to debug it, change it sa
 - **Break it:** Set `maxUnavailable: 100%` and count the dropped requests. Remove the CPU request and watch the HPA target go `<unknown>`.
 - **ECS:** `minimumHealthyPercent` and `maximumPercent` are these two knobs. The HPA is target-tracking auto scaling. Where it breaks: a stalled rollout is like a tripped deployment circuit breaker, but Kubernetes does not roll back on its own.
 - **Done when:** You can do a rollout with zero dropped requests, and a rollback, from memory.
-
-## Review · Dec 26–27 · 1 hour
-
-Reread `RUNBOOK.md`. Answer ten drill questions from any week.
-
-## Session 18 · dropped · Helm basics (slack)
-
-- **Learn:** A chart is templated manifests plus values. A release is one installed copy. Helm adds no new kinds of object; it renders YAML you can already read.
-- **Build:** Run `helm template` on a public Redis chart and find the objects you know in the output. Install it, change a value, `helm upgrade`, `helm rollback`. Then write a minimal chart for `api`: a Deployment and a Service, with image tag and replica count as values.
-- **Break it:** Pass a value that renders invalid YAML, and catch it with `helm lint` and `helm template` before it reaches the cluster.
-- **ECS:** No equivalent. The closest thing you know is a Terraform module: inputs go in, resources come out, with release history in place of state.
-- **Done when:** You can read a rendered chart and say what each object is for.
 
 ## Session 19 · Tue Dec 29 · EKS on paper; capstone rehearsal (slack)
 

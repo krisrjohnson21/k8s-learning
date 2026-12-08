@@ -1,6 +1,6 @@
 # Week 1: containers and basic networking
 
-Sessions 1–5 and Gate 1, Nov 30 – Dec 7.
+Sessions 1–5 and Gate 1, Nov 30 – Dec 8.
 
 Kubernetes automates things Linux already does. This week you see each of them directly, so nothing in weeks 2–4 is magic.
 
@@ -63,9 +63,9 @@ Explain from memory what a container is and how you would prove it. Trace `curl 
 
 Run on Dec 6 in two sittings, and finished on Mon Dec 7 with the misspelled-name break, before the gate. (done)
 
-## Gate 1 · Mon Dec 7 and Tue Dec 8 · then first cluster (gate passed)
+## Gate 1 · Mon Dec 7 and Tue Dec 8 · then first cluster (done)
 
-- **Changed on the day:** Run over two days. The second attempt used the gate rules revised on Dec 8 and ran in two rounds, three faults and then two. Passed on Dec 8.
+- **Changed on the day:** Run over two days. The second attempt used the gate rules revised on Dec 8 and ran in two rounds, three faults and then two. Passed on Dec 8. The first cluster followed on Dec 8, with a Break it added: end a system pod's process on the node and read the restart.
 - **Gate (60 min):** Claude breaks a running `api` + Redis setup five ways, drawn from this week: wrong network, wrong published port, memory limit too low, bad image tag, misspelled name. You find, fix, and explain each.
 - **First cluster (60 min):** `minikube start -p learn`, then `kubectl get nodes` and `kubectl get pods -A`. The node is itself a container, so get a shell in it and find a pod's process in its process list.
 - **Done when:** The gate is passed, and you can point at a running pod and say which process on the node it is.
