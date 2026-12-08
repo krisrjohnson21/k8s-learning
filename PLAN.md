@@ -1,6 +1,6 @@
 # Kubernetes in 30 days
 
-Nov 30 – Dec 30, 2026. Twenty 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
+Nov 30 – Dec 30, 2026. Twenty-one 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
 
 ## Finish line
 
@@ -52,9 +52,9 @@ A gate is a break/fix lab: Claude injects five faults into something you built, 
 | 4 | Thu Dec 3 | Container networking and published ports (done) |
 | 5 | Sat Dec 5 | DNS and names; `api` + Redis (done) |
 | – | Sun Dec 6 | Review (1 hour) |
-| G1 | Mon Dec 7 and Tue Dec 8 | **Gate 1** (passed), then first cluster |
+| G1 | Mon Dec 7 and Tue Dec 8 | **Gate 1** (passed), then first cluster (done) |
 
-Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking. Session 5 slid from Fri Dec 4 to Sat Dec 5, so the review moves to Sun Dec 6. Gate 1 ran on Mon Dec 7 and Tue Dec 8, so each later session moves back one working day and Session 18 (Helm) is dropped.
+Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking. Session 5 slid from Fri Dec 4 to Sat Dec 5, so the review moves to Sun Dec 6. Gate 1 ran on Mon Dec 7 and Tue Dec 8, so each later session moves back one working day, and Session 18 (Helm) moves to Sat Dec 26.
 
 ### Week 2: Pods, Deployments, Services — [weeks/week-2.md](weeks/week-2.md)
 
@@ -84,12 +84,13 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 |---|---|---|
 | 16 | Wed Dec 23 | A debugging method; write your runbook |
 | – | Dec 24–25 | Off |
-| – | Dec 26–27 | Review (1 hour) |
+| 18 | Sat Dec 26 | Helm basics (slack) |
+| – | Sun Dec 27 | Review (1 hour) |
 | 17 | Mon Dec 28 | Rollouts and scaling |
 | 19 | Tue Dec 29 | EKS on paper; capstone rehearsal (slack) |
 | 20 | Wed Dec 30 | **Capstone** |
 
-Session 18 (Helm basics) was dropped on Dec 8, when the calendar moved back a day.
+Session 18 (Helm basics) runs on Sat Dec 26, ahead of Session 17, so that no other date moves. It builds only on Deployments and Services.
 
 ## Setup
 

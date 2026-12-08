@@ -4,11 +4,10 @@
 
 A topic is added when a drill or a gate shows it needs another pass. It comes off the list once it has been answered correctly in two separate sessions.
 
-- **What `localhost` refers to.** It is the place where the command is typed: the Mac, the VM, or a container. Every network namespace has its own `127.0.0.1`. Correct in 1 of 2 sessions (Dec 7).
-- **Published ports and traffic between containers.** `-p HOST:CONTAINER` holds a port on the VM for callers outside the network. Containers on the same network reach each other by name on the container's own port, with no `-p`. Correct in 1 of 2 sessions (Dec 7).
 - **Read before replacing.** Before changing a container: `docker ps -a`, reading each row's name, image, status, and ports; then the network's member list; then `docker inspect` or `docker logs` for the cause. Applied in 1 of 2 sessions (Dec 8).
 - **Who enforces a memory limit.** The kernel ends a process that goes over its container's limit. Docker asks the kernel for the limit and records `OOMKilled: true` afterwards. 0 of 2.
 - **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`, which Docker writes. On a network you create it is `127.0.0.11`, Docker's DNS server. 0 of 2.
+- **Nodes, pods, and containers.** A node is a machine that runs pods; here it is the `learn` container. A pod is the unit Kubernetes runs, and it holds one or more containers. Each container is still a process on the node. Added Dec 8. Correct in 1 of 2 sessions (Dec 8).
 
 Completed:
 
@@ -17,6 +16,7 @@ Completed:
 - Dec 5: finding why a container stopped (`docker inspect`, the `State` block, `OOMKilled`).
 - Dec 6: a rebuilt image needs a new container; what the image, Docker, and the kernel each contribute.
 - Dec 7: `0.0.0.0` compared with `127.0.0.1`.
+- Dec 8: what `localhost` refers to; published ports compared with traffic between containers on one network.
 
 ## Gates
 
@@ -30,6 +30,14 @@ Completed:
 ## Session log
 
 Newest first. Three lines per session: what is solid, what to revisit, and what comes next.
+
+### First cluster · Tue Dec 8
+
+- **Solid:** The PID namespace, applied to a cluster: one `kube-apiserver` process has three PIDs, one on the VM, one on the node, and 1 inside its pod, read from the `NSpid` line of `/proc/PID/status`. The node as a container: `minikube start -p learn` creates it, it is the `learn` row in `docker ps`, and `docker exec -it learn bash` opens a shell in it.
+- **Revisit:** Nodes, pods, and containers in Kubernetes terms: what each one is and how they nest.
+- **Next:** Session 6 on Wed Dec 9: cluster anatomy and `kubectl`.
+
+Lab notes: the cluster runs Kubernetes v1.37.0 on containerd, and `kubectl get pods -A` lists eight system pods in `kube-system`. `kubectl` on the Mac reaches the API server through a published port on the node container, `127.0.0.1:32771` to 8443 (`kubectl config view --minify | grep server` shows it; Docker picks the host port, so it can differ after a restart). `ps -e | grep kube-apiserver` finds the same process from the node and from the VM. Break it: ending the `coredns` process on the node with `kill` produced a new process within seconds and `RESTARTS 1` on the same pod, because the kubelet restarts a pod's container. Every `minikube` command takes `-p learn`, and `kubectl config current-context` should print `learn` before cluster work. A closing five-question drill went through the open topics, and two came off the list: `localhost`, and published ports. Two commands from the drill are worth keeping: `sudo dmesg | grep "Killed process"` in the VM shows the kernel's own log line for a process ended over its memory limit, and `docker exec web cat /etc/resolv.conf` shows the `nameserver` line and a first line saying Docker generated the file. Session 18 (Helm) was moved to Sat Dec 26.
 
 ### Gate 1 · Mon Dec 7 and Tue Dec 8
 

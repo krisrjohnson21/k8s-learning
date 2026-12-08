@@ -43,7 +43,7 @@ Gate rules, revised on Dec 8:
 
 Gates are hard by default: the next week doesn't start until the gate is passed, and the session after an attempt that doesn't pass goes back over what was missed. The learner reserved the right to relax this. If they do, carry the open topics forward in "Topics to revisit" and keep drilling them.
 
-When the calendar slides, update the dates in PLAN.md. Sessions 18 (Helm) and 19 (EKS) are dropped first.
+When the calendar slides, update the dates in PLAN.md. Sessions 18 (Helm) and 19 (EKS) are the slack and go first, but ask the learner before dropping a session.
 
 ## The cluster
 
