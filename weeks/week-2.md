@@ -1,10 +1,10 @@
 # Week 2: Pods, Deployments, Services
 
-Sessions 6–10, Dec 8–14.
+Sessions 6–10, Dec 9–15. Each date is one working day later than first planned, because Gate 1 ran over two days. The weekend review now falls before Session 9.
 
 Three objects carry most of Kubernetes. This week you write each one by hand until you can do it from memory.
 
-## Session 6 · Tue Dec 8 · Cluster anatomy and kubectl
+## Session 6 · Wed Dec 9 · Cluster anatomy and kubectl
 
 - **Learn:** The parts: API server, etcd, scheduler, controllers, kubelet, kube-proxy. The one idea: you declare the state you want, and controllers keep working toward it.
 - **Build:** Tour the control-plane pods in `kube-system`. Practice the core verbs: `get`, `describe`, `logs`, `exec`, `explain`, `apply`, `delete`. Load your `api` image into the cluster and write your first Pod manifest using `kubectl explain pod.spec`.
@@ -12,7 +12,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **ECS:** The control plane is the part of ECS you never see. A node is a container instance, the kubelet is the ECS agent, and a Pod is a task. A bare Pod is `run-task`, not a service.
 - **Done when:** You can name each component and its job, and write a minimal Pod manifest from memory.
 
-## Session 7 · Wed Dec 9 · Pods in depth
+## Session 7 · Thu Dec 10 · Pods in depth
 
 - **Learn:** A pod is one network namespace shared by its containers. Labels and selectors. Restart policy. Requests and limits.
 - **Build:** Add a second container to the pod and prove with week 1's tools that both share one IP and `localhost`. Add labels and query with `-l`. Set requests and limits and read them back with `describe`.
@@ -20,7 +20,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **ECS:** A multi-container task sharing one ENI. `memoryReservation` and `memory` are request and limit. Where it breaks: Kubernetes restarts the container in place, while ECS replaces the whole task.
 - **Done when:** You can identify those three failures from `kubectl get pods` alone and say where to look next.
 
-## Session 8 · Thu Dec 10 · Deployments
+## Session 8 · Fri Dec 11 · Deployments
 
 - **Learn:** A Deployment owns ReplicaSets, and a ReplicaSet owns Pods. Self-healing, rolling updates, rollback.
 - **Build:** Write a Deployment for `api` with 3 replicas. Delete a pod and watch the replacement. Scale it. Build `api` v1, roll it out, watch `rollout status`, look at the ReplicaSets, and `rollout undo`.
@@ -28,7 +28,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **ECS:** A Deployment is an ECS service: desired count plus rolling deploys. The pod template is the task definition, but its versions live inside the Deployment's ReplicaSets, not as separate revisions.
 - **Done when:** You can write a Deployment from memory, including how the selector and the template labels must match.
 
-## Session 9 · Fri Dec 11 · Services and DNS
+## Session 9 · Mon Dec 14 · Services and DNS
 
 - **Learn:** A Service is a stable virtual IP and DNS name in front of a changing set of pods, chosen by label. ClusterIP vs. NodePort. It works by port forwarding on every node, the same idea as `-p` in Session 4.
 - **Build:** Deploy Redis (no storage yet) with a Service, and point `api` at it by name. Add a ClusterIP Service for `api` and curl it from a throwaway pod. Add a NodePort and reach it from the laptop.
@@ -40,7 +40,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 
 In an empty directory, write a Pod, a Deployment, and a Service from memory and apply them. Go through every open topic.
 
-## Session 10 · Mon Dec 14 · Gate 2, then write web
+## Session 10 · Tue Dec 15 · Gate 2, then write web
 
 - **Gate (75 min):** Five faults in `api` + Redis: bad image tag, crash on start, selector mismatch, wrong `targetPort`, limit too low. You find, fix, and explain each.
 - **Then (45 min):** Write `web`, a tiny page that calls `api` and shows the hit count, under 40 lines. Deploy it with a Deployment and a Service written from memory.

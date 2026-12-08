@@ -1,0 +1,86 @@
+# Progress
+
+## Topics to revisit
+
+A topic is added when a drill or a gate shows it needs another pass. It comes off the list once it has been answered correctly in two separate sessions.
+
+- **What `localhost` refers to.** It is the place where the command is typed: the Mac, the VM, or a container. Every network namespace has its own `127.0.0.1`. Correct in 1 of 2 sessions (Dec 7).
+- **Published ports and traffic between containers.** `-p HOST:CONTAINER` holds a port on the VM for callers outside the network. Containers on the same network reach each other by name on the container's own port, with no `-p`. Correct in 1 of 2 sessions (Dec 7).
+- **Read before replacing.** Before changing a container: `docker ps -a`, reading each row's name, image, status, and ports; then the network's member list; then `docker inspect` or `docker logs` for the cause. Applied in 1 of 2 sessions (Dec 8).
+- **Who enforces a memory limit.** The kernel ends a process that goes over its container's limit. Docker asks the kernel for the limit and records `OOMKilled: true` afterwards. 0 of 2.
+- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`, which Docker writes. On a network you create it is `127.0.0.11`, Docker's DNS server. 0 of 2.
+
+Completed:
+
+- Dec 2: two PIDs for one process; a container is not a separate machine; the UTS and mount namespaces.
+- Dec 3: the PID namespace.
+- Dec 5: finding why a container stopped (`docker inspect`, the `State` block, `OOMKilled`).
+- Dec 6: a rebuilt image needs a new container; what the image, Docker, and the kernel each contribute.
+- Dec 7: `0.0.0.0` compared with `127.0.0.1`.
+
+## Gates
+
+| Gate | Planned | Taken | Faults | Drill | Result |
+|---|---|---|---|---|---|
+| 1 | Mon Dec 7 | Dec 7 and Dec 8 | 5 of 5 found, explained, and fixed on the second attempt | 8 of 10 | Passed |
+| 2 | Tue Dec 15 | | | | |
+| 3 | Tue Dec 22 | | | | |
+| Capstone | Wed Dec 30 | | | | |
+
+## Session log
+
+Newest first. Three lines per session: what is solid, what to revisit, and what comes next.
+
+### Gate 1 · Mon Dec 7 and Tue Dec 8
+
+- **Solid:** Diagnosing a broken three-container system from its symptoms. The five faults were a container on the wrong network, a wrong published port, a memory limit set too low (`Exited (137)`, `OOMKilled: true`), a misspelled container name, and a container run from the wrong image. On the second attempt each cause was identified from `docker ps -a`, the network's member list, and `docker inspect` before any container was changed. Drill: 8 of 10.
+- **Revisit:** Who enforces a memory limit, and where a container learns which DNS server to ask.
+- **Next:** Week 2: the first cluster, then cluster anatomy and `kubectl`.
+
+Lab notes: the gate's four checks are `/healthz` and `/hits` on the VM's port 8080, the nginx page on the VM's port 9000, and `curl api:8080/healthz` from inside `web`. `Connection reset by peer` is what a published port prints when it leads to a container port with no listener. Redis is ended at start under `--memory 6m` and runs under 8m. `docker inspect NAME | grep '"Memory"'` shows a container's limit in bytes, and `docker port NAME` shows its published ports. The gate rules were revised on Dec 8: notes are open, nudges are allowed, and each container carries one fault at a time. The second attempt ran in two rounds, three faults and then two.
+
+### Review · Sun Dec 6 and Mon Dec 7
+
+- **Solid:** What `localhost` refers to in the Mac tab, the VM tab, and a container. A rebuilt image needs a new container. What the image, Docker, and the kernel each contribute. "Name or service not known" as a failed lookup and "Connection refused" as a failed connection, each with a likely cause. The trace of `curl api:8080/hits` from `web` to Redis as two hops, each a lookup followed by a connection.
+- **Revisit:** Published ports compared with traffic between containers on one network. `0.0.0.0` as the container's own addresses. `ps` compared with `docker ps`.
+- **Next:** Gate 1.
+
+Lab notes: an experiment with a second nginx, `web2`, run as `-p 9000:80`. From another container, `web2:80` works and `web2:9000` is refused. From the VM, `localhost:9000` works and `localhost:80` is refused. A misspelled name in a lookup prints nothing from `getent hosts` and `Could not resolve host` from `curl`. A Redis container replaced with a fresh one starts its count again at 1.
+
+### Session 5 · Sat Dec 5 · DNS and names
+
+- **Solid:** The Docker workflow of stop, build, and run, with `--network`, and a new container after every rebuild. A lookup and a connection are two separate conversations: the DNS server sends back an address, and the program then connects to that address. Each machine has its own setting for which server to ask (`/etc/resolv.conf`). Docker's DNS server answers container names on a network you create, not on `bridge`. "Name or service not known" points at the name, and "Connection refused" points at the port. Which Dockerfile steps a change rebuilds. A count kept in Redis survives a new `api` container.
+- **Revisit:** Published ports compared with traffic between containers. Reading similar addresses one number at a time. An image exists; a container runs.
+- **Next:** The review on Sun Dec 6: explain what a container is and how to show it, trace `curl api:8080` from the name to the process, and go through the open topics. Run the misspelled-name break. Gate 1 follows.
+
+Lab notes: the network is `appnet`. Redis runs as `hitcount` (`redis:8`). Images: `api:v0` (in-memory counter), `api:v1` (Redis at `hitcount:6379`), and `api:badport` (points at 8081, from Break it). Containers run with `--rm` are gone if Colima stops. The VM has no `nslookup` or `dig`: use `getent hosts NAME` there and in containers (for a public name it prints IPv6 addresses, so use it on container names), and `curl -4 -v` to watch the lookup and then the connection. A failed Redis call shows as a 500 on `/hits` while `/healthz` stays `ok`, and the cause is on the `redis.exceptions.ConnectionError` line in `docker logs api`. `docker network inspect appnet | grep Name` lists the containers on a network. Docker here uses the older builder, which marks a cached step `---> Using cache`. The session ran in two sittings.
+
+### Session 4 · Thu Dec 3 · Container networking
+
+- **Solid:** Publishing a port: `-p HOST:CONTAINER` has Docker hold a port on the VM and forward it to a port in the container. Each container has its own network namespace, with its own address, ports, and `localhost`, so two containers can both listen on the same port number. A tag is a label that can move, and a digest can't. Reading `docker logs`. "Empty reply" means the connection was accepted and then nothing came back.
+- **Revisit:** What `localhost` refers to in each place. After a rebuild, a new container is needed, not a new tag. What Docker contributes compared with the image.
+- **Next:** Go through the open topics as application questions. Add refused compared with empty reply. Session 5 is DNS and names.
+
+Lab notes: the `api` image has Python but no `curl`; the nginx image has `curl` and `bash`, so `web` is the container to `curl` from. Container addresses (`172.17.0.x`) are reachable from the VM only, and Colima forwards published ports from the Mac's `localhost` to the VM. The held-over experiment was rebuilt on the day with a temporary `/healthz` change, because Session 3's `api` container had run with `--rm` and was gone.
+
+### Session 3 · Wed Dec 2 · Images
+
+- **Solid:** An image is read-only layers of files plus a start-up note; a container is an image plus its own thin writable layer, which is deleted with the container. Each Dockerfile instruction makes one layer. A changed step rebuilds itself and every step after it, so dependencies go before source code. An image brings a distribution's files and uses the host's kernel (Debian files on an Ubuntu VM, same `uname -r`).
+- **Revisit:** A container's program comes from its image. What `0.0.0.0` means. `docker history` lists the newest layer first. When the build cache is reused.
+- **Next:** Go through the open topics, asking about images as application questions. Held over to open Session 4: tag compared with digest, and why a running container keeps the image it started from.
+
+App notes: `api` is Python with Flask, in `app/api/`. Claude supplies app code in small pieces with a line-by-line walkthrough, and the learner types it. Dockerfiles are learner-written from hints.
+
+### Session 2 · Tue Dec 1 · Limits, then addresses and ports
+
+- **Solid:** Namespaces limit what a process sees; cgroups limit what it uses. Past the memory cap the kernel ends the process (`Exited (137)`, `OOMKilled: true`); past the CPU cap it is throttled. An IP address names a machine, a port names one process on it, and `localhost` is 127.0.0.1, "myself." Two programs can't hold one port, and a port nobody holds gives "connection refused."
+- **Revisit:** The UTS and mount namespaces. What the image, Docker, and the host each contribute. The VM's address compared with the Mac's, and where a machine's address comes from.
+- **Next:** Go through the open topics, plus "which machine am I on, and whose address is this?" Session 3 is images.
+
+### Session 1 · Mon Nov 30 · A container is a process
+
+- **Solid:** A container is a process on the host; ending that process ends the container. Containers share the host's kernel and bring only their own files. `unshare` shows the kernel does the isolating, and Docker adds the image.
+- **Revisit:** Why one process has two PIDs, and why a container is not a separate machine. The `sleep` experiment settled both.
+- **Next:** Go through the open topics. Limits were held over and open Session 2.
+
+Starting point: comfortable in the terminal (navigation, `grep`, pipes, `sudo`, environment variables) and experienced with ECS. The plan builds processes and networking from first principles, and Session 1 was restructured on the day to start from what a process is.

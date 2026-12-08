@@ -1,6 +1,6 @@
 # Kubernetes in 30 days
 
-Nov 30 – Dec 30, 2026. Twenty-one 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
+Nov 30 – Dec 30, 2026. Twenty 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
 
 ## Finish line
 
@@ -34,11 +34,11 @@ A topic that needs another pass goes on the "Topics to revisit" list in PROGRESS
 
 ## Gates
 
-A gate is a break/fix lab: Claude injects five faults into something you built, and you find, fix, and explain each one.
+A gate is a break/fix lab: Claude injects five faults into something you built, and you find, fix, and explain each one. The rules below were revised on Dec 8: notes and nudges are allowed, and a retake is judged on growth.
 
 - **Pass:** at least 4 of 5 faults fixed with the cause explained, and at least 8 of 10 on a from-memory drill.
-- **Allowed:** `kubectl explain` and `--help`. Notes and web search are not.
-- **If you don't pass:** the next session re-drills the misses and the calendar slides. Sessions 18 and 19 are the slack. They sit outside the finish line and are dropped first.
+- **Allowed:** `kubectl explain`, `--help`, and your own notes and files. Web search is not. You can ask Claude for a nudge, and a nudged fault still counts once you explain its cause.
+- **If you don't pass:** the next session goes back over what was missed and you retake the gate. A retake is passed by showing growth and progress over the first attempt. The calendar slides. Sessions 18 and 19 are the slack. They sit outside the finish line and are dropped first.
 
 ## Calendar
 
@@ -52,43 +52,44 @@ A gate is a break/fix lab: Claude injects five faults into something you built, 
 | 4 | Thu Dec 3 | Container networking and published ports (done) |
 | 5 | Sat Dec 5 | DNS and names; `api` + Redis (done) |
 | – | Sun Dec 6 | Review (1 hour) |
-| G1 | Mon Dec 7 | **Gate 1**, then first cluster |
+| G1 | Mon Dec 7 and Tue Dec 8 | **Gate 1** (passed), then first cluster |
 
-Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking. Session 5 slid from Fri Dec 4 to Sat Dec 5, so the review moves to Sun Dec 6. Gate 1 stays on Mon Dec 7.
+Session 1 ran a day early, which made room for one extra session this week. The week was reworked on Nov 30 to start from processes and basic networking. Session 5 slid from Fri Dec 4 to Sat Dec 5, so the review moves to Sun Dec 6. Gate 1 ran on Mon Dec 7 and Tue Dec 8, so each later session moves back one working day and Session 18 (Helm) is dropped.
 
 ### Week 2: Pods, Deployments, Services — [weeks/week-2.md](weeks/week-2.md)
 
 | # | Date | Topic |
 |---|---|---|
-| 6 | Tue Dec 8 | Cluster anatomy and `kubectl` |
-| 7 | Wed Dec 9 | Pods in depth |
-| 8 | Thu Dec 10 | Deployments |
-| 9 | Fri Dec 11 | Services and DNS |
+| 6 | Wed Dec 9 | Cluster anatomy and `kubectl` |
+| 7 | Thu Dec 10 | Pods in depth |
+| 8 | Fri Dec 11 | Deployments |
 | – | Dec 12–13 | Review (1 hour) |
-| 10 | Mon Dec 14 | **Gate 2**, then write `web` |
+| 9 | Mon Dec 14 | Services and DNS |
+| 10 | Tue Dec 15 | **Gate 2**, then write `web` |
 
 ### Week 3: config, health, storage, ingress — [weeks/week-3.md](weeks/week-3.md)
 
 | # | Date | Topic |
 |---|---|---|
-| 11 | Tue Dec 15 | ConfigMaps and Secrets |
-| 12 | Wed Dec 16 | Probes |
-| 13 | Thu Dec 17 | Storage |
-| 14 | Fri Dec 18 | Ingress |
+| 11 | Wed Dec 16 | ConfigMaps and Secrets |
+| 12 | Thu Dec 17 | Probes |
+| 13 | Fri Dec 18 | Storage |
 | – | Dec 19–20 | Review (1 hour) |
-| 15 | Mon Dec 21 | **Gate 3** |
+| 14 | Mon Dec 21 | Ingress |
+| 15 | Tue Dec 22 | **Gate 3** |
 
 ### Week 4: operate it — [weeks/week-4.md](weeks/week-4.md)
 
 | # | Date | Topic |
 |---|---|---|
-| 16 | Tue Dec 22 | A debugging method; write your runbook |
-| 17 | Wed Dec 23 | Rollouts and scaling |
+| 16 | Wed Dec 23 | A debugging method; write your runbook |
 | – | Dec 24–25 | Off |
 | – | Dec 26–27 | Review (1 hour) |
-| 18 | Mon Dec 28 | Helm basics (slack) |
+| 17 | Mon Dec 28 | Rollouts and scaling |
 | 19 | Tue Dec 29 | EKS on paper; capstone rehearsal (slack) |
 | 20 | Wed Dec 30 | **Capstone** |
+
+Session 18 (Helm basics) was dropped on Dec 8, when the calendar moved back a day.
 
 ## Setup
 

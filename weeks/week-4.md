@@ -1,10 +1,10 @@
 # Week 4: operate it
 
-Sessions 16–20, Dec 22–30. Dec 24–25 are off.
+Sessions 16–20, Dec 23–30. Dec 24–25 are off. Session 18 was dropped on Dec 8, when the calendar moved back a day.
 
 Nothing new gets added to the app this week. You learn to debug it, change it safely, and rebuild it from nothing.
 
-## Session 16 · Tue Dec 22 · A debugging method
+## Session 16 · Wed Dec 23 · A debugging method
 
 - **Learn:** One fixed order: `get` → `describe` → events → `logs` (and `--previous`) → `exec` or `debug` → endpoints. Work outward from the symptom and never guess.
 - **Build:** Write `RUNBOOK.md`, one page. For each of the seven finish-line failures: the symptom, the first command, the usual causes. You write it; Claude only pokes holes. Then use `kubectl debug` on a pod whose image has no shell.
@@ -12,7 +12,7 @@ Nothing new gets added to the app this week. You learn to debug it, change it sa
 - **ECS:** `describe` and events are service events plus a stopped task's `stoppedReason`. `kubectl exec` is ECS Exec. Logs come from the node, not from CloudWatch.
 - **Done when:** The runbook got you through three faults without improvising.
 
-## Session 17 · Wed Dec 23 · Rollouts and scaling
+## Session 17 · Mon Dec 28 · Rollouts and scaling
 
 - **Learn:** `maxSurge` and `maxUnavailable`. How readiness gates a rollout. The HorizontalPodAutoscaler in one picture.
 - **Build:** Tune the strategy on `api` and roll out under a `curl` loop; the target is zero failed requests. Roll out a version that fails readiness, watch it stall, and roll back. Enable metrics-server, read `kubectl top`, add a CPU-based HPA, and trigger it with load.
@@ -24,7 +24,7 @@ Nothing new gets added to the app this week. You learn to debug it, change it sa
 
 Reread `RUNBOOK.md`. Answer ten drill questions from any week.
 
-## Session 18 · Mon Dec 28 · Helm basics (slack)
+## Session 18 · dropped · Helm basics (slack)
 
 - **Learn:** A chart is templated manifests plus values. A release is one installed copy. Helm adds no new kinds of object; it renders YAML you can already read.
 - **Build:** Run `helm template` on a public Redis chart and find the objects you know in the output. Install it, change a value, `helm upgrade`, `helm rollback`. Then write a minimal chart for `api`: a Deployment and a Service, with image tag and replica count as values.
