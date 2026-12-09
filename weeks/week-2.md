@@ -4,8 +4,9 @@ Sessions 6–10, Dec 9–15. Each date is one working day later than first plann
 
 Three objects carry most of Kubernetes. This week you write each one by hand until you can do it from memory.
 
-## Session 6 · Wed Dec 9 · Cluster anatomy and kubectl
+## Session 6 · Wed Dec 9 · Cluster anatomy and kubectl (done)
 
+- **Changed on the day:** The first pod runs `api:v0`, which keeps its count in memory, because Redis is not in the cluster until Session 9. `describe` was practiced on a `kube-system` pod, and `logs` and `exec` on the `api` pod. Controllers and kube-proxy were introduced by name and job; their sessions are 8 and 9.
 - **Learn:** The parts: API server, etcd, scheduler, controllers, kubelet, kube-proxy. The one idea: you declare the state you want, and controllers keep working toward it.
 - **Build:** Tour the control-plane pods in `kube-system`. Practice the core verbs: `get`, `describe`, `logs`, `exec`, `explain`, `apply`, `delete`. Load your `api` image into the cluster and write your first Pod manifest using `kubectl explain pod.spec`.
 - **Break it:** Delete the pod. Nothing brings it back. Work out why.
