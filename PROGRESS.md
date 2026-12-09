@@ -4,10 +4,10 @@
 
 A topic is added when a drill or a gate shows it needs another pass. It comes off the list once it has been answered correctly in two separate sessions.
 
-- **Read before replacing.** Before changing a container: `docker ps -a`, reading each row's name, image, status, and ports; then the network's member list; then `docker inspect` or `docker logs` for the cause. Applied in 1 of 2 sessions (Dec 8).
-- **Who enforces a memory limit.** The kernel ends a process that goes over its container's limit. Docker asks the kernel for the limit and records `OOMKilled: true` afterwards. 0 of 2.
-- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`, which Docker writes. On a network you create it is `127.0.0.11`, Docker's DNS server. 0 of 2.
-- **Nodes, pods, and containers.** A node is a machine that runs pods; here it is the `learn` container. A pod is the unit Kubernetes runs, and it holds one or more containers. Each container is still a process on the node. Added Dec 8. Correct in 1 of 2 sessions (Dec 8).
+- **Who enforces a memory limit.** The kernel ends a process that goes over its container's limit. Docker asks the kernel for the limit and records `OOMKilled: true` afterwards. Correct in 1 of 2 sessions (Dec 9).
+- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`, which Docker writes. On a network you create it is `127.0.0.11`, Docker's DNS server. Correct in 1 of 2 sessions (Dec 9).
+- **The `api` pod compared with the API server.** The API server is `kube-apiserver`, the cluster's front door and the program `kubectl` talks to. The `api` pod is this project's Flask app. Added Dec 9. 0 of 2.
+- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. 0 of 2.
 
 Completed:
 
@@ -17,6 +17,7 @@ Completed:
 - Dec 6: a rebuilt image needs a new container; what the image, Docker, and the kernel each contribute.
 - Dec 7: `0.0.0.0` compared with `127.0.0.1`.
 - Dec 8: what `localhost` refers to; published ports compared with traffic between containers on one network.
+- Dec 9: read before replacing; nodes, pods, and containers.
 
 ## Gates
 
@@ -30,6 +31,14 @@ Completed:
 ## Session log
 
 Newest first. Three lines per session: what is solid, what to revisit, and what comes next.
+
+### Session 6 · Wed Dec 9 · Cluster anatomy and `kubectl`
+
+- **Solid:** Writing a manifest: the four top-level fields (`apiVersion`, `kind`, `metadata`, `spec`) and a container's name, image, and ports, looked up with `kubectl explain` and written as `manifests/api-pod.yaml`. The YAML carried over from CI pipeline files. The chain behind a new pod, read from its events: the API server stores the description in etcd, the scheduler assigns a node, and the kubelet starts the container. Opening drill: 5 of 5.
+- **Revisit:** The `api` pod compared with the API server (`kube-apiserver`). The six parts of a cluster and the job of each.
+- **Next:** Session 7 on Thu Dec 10: Pods in depth.
+
+Lab notes: the first pod runs `api:v0`, which keeps its count in memory, because Redis is not in the cluster until Session 9. The node has its own image store: `minikube image load api:v0 -p learn` copies an image into it and `minikube image ls -p learn` lists it. A short image name such as `api:v0` is the same name as `docker.io/library/api:v0`. Verbs used: `get`, `describe`, `logs`, `exec`, `explain`, `apply`, `delete`. A pod has its own address (`10.244.0.x`, new each time the pod is created), reachable from a shell on the node with `curl`. A pod's `/etc/resolv.conf` names `10.96.0.10`, the cluster's DNS server, and the kubelet writes the file. Break it: `kubectl delete pod api` removed the pod's record and nothing recreated it, because no record asked for one to exist; a bare Pod is the counterpart of `run-task`. The session opened with `colima start` and `minikube start -p learn`; the system pods kept their records across the stop and each shows one more restart. Two topics came off the revisit list in the drill: read before replacing, and nodes, pods, and containers.
 
 ### First cluster · Tue Dec 8
 

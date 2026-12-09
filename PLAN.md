@@ -60,7 +60,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 
 | # | Date | Topic |
 |---|---|---|
-| 6 | Wed Dec 9 | Cluster anatomy and `kubectl` |
+| 6 | Wed Dec 9 | Cluster anatomy and `kubectl` (done) |
 | 7 | Thu Dec 10 | Pods in depth |
 | 8 | Fri Dec 11 | Deployments |
 | – | Dec 12–13 | Review (1 hour) |
