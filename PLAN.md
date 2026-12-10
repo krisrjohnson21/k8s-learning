@@ -103,6 +103,7 @@ Checked on Nov 30:
 ## Layout
 
 ```
+README.md      a short introduction to the repository
 PLAN.md        this page
 weeks/         one file per week: sessions, drill set, gate
 PROGRESS.md    topics to revisit, gate results, session log
