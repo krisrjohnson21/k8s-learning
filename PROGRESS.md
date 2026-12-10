@@ -4,10 +4,10 @@
 
 A topic is added when a drill or a gate shows it needs another pass. It comes off the list once it has been answered correctly in two separate sessions.
 
-- **Who enforces a memory limit.** The kernel ends a process that goes over its container's limit. Docker asks the kernel for the limit and records `OOMKilled: true` afterwards. Correct in 1 of 2 sessions (Dec 9).
-- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`, which Docker writes. On a network you create it is `127.0.0.11`, Docker's DNS server. Correct in 1 of 2 sessions (Dec 9).
-- **The `api` pod compared with the API server.** The API server is `kube-apiserver`, the cluster's front door and the program `kubectl` talks to. The `api` pod is this project's Flask app. Added Dec 9. 0 of 2.
-- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. 0 of 2.
+- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`. Docker writes the file for a container, and the kubelet writes it for a pod. Correct on Dec 9 and Dec 10, and kept on the list for another pass.
+- **The `api` pod compared with the API server.** The API server is `kube-apiserver`, the cluster's front door and the program `kubectl` talks to. The `api` pod is this project's Flask app. Added Dec 9. Correct in 1 of 2 sessions (Dec 10).
+- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. Correct in 1 of 2 sessions (Dec 10).
+- **What the containers in a pod share.** A pod is one network namespace, so its containers share one IP address, one set of ports, and one `localhost`. Each container keeps its own files, from its own image. Added Dec 10. 0 of 2.
 
 Completed:
 
@@ -18,6 +18,7 @@ Completed:
 - Dec 7: `0.0.0.0` compared with `127.0.0.1`.
 - Dec 8: what `localhost` refers to; published ports compared with traffic between containers on one network.
 - Dec 9: read before replacing; nodes, pods, and containers.
+- Dec 10: who enforces a memory limit.
 
 ## Gates
 
@@ -31,6 +32,14 @@ Completed:
 ## Session log
 
 Newest first. Three lines per session: what is solid, what to revisit, and what comes next.
+
+### Session 7 · Thu Dec 10 · Pods in depth
+
+- **Solid:** Manifests: a second container, a label, and `resources` with requests and limits, each added to `manifests/api-pod.yaml` and looked up with `kubectl explain`. Diagnosing a failing pod with the same few commands: `kubectl get pods` for the status, `kubectl describe pod` for the events and `Last State`, and `kubectl logs` for the program's own output. Opening drill: 5 of 5.
+- **Revisit:** What the containers in a pod share: one IP address, one set of ports, and one `localhost`, with separate files.
+- **Next:** Session 8 on Fri Dec 11: Deployments.
+
+Lab notes: the pod runs two containers, `api` (`api:v0`) and `web` (`nginx`). `kubectl exec api -c web -- curl -s localhost:8080/healthz` prints `ok`, and from the node one pod address answers on 8080 and on 80. `kubectl get pods -l app=api` selects by label, and a selector that matches nothing prints "No resources found" without an error. Adding a container or changing `resources` needs `kubectl delete pod` and then `apply`; a label is applied in place. Break it covered three failures, each read from `get pods` and then `describe`: a tag that does not exist (`ErrImagePull`, then `ImagePullBackOff`, with the event naming the full image path that was tried), a command that exits (`Error`, then `CrashLoopBackOff`, `Exit Code: 1`), and a 16Mi memory limit on a program that needs about 32Mi (`OOMKilled`, `Exit Code: 137`). Exit code 1 means the program ended itself, and 137 means the kernel ended it. `READY 1/2` shows how many of the pod's containers are affected. For a container that exits at once, plain `kubectl logs` shows the last run; `--previous` is for a container that has restarted and is running again. In the drill, "who enforces a memory limit" came off the revisit list, and the DNS topic was kept on for another pass.
 
 ### Session 6 · Wed Dec 9 · Cluster anatomy and `kubectl`
 

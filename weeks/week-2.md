@@ -13,8 +13,9 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **ECS:** The control plane is the part of ECS you never see. A node is a container instance, the kubelet is the ECS agent, and a Pod is a task. A bare Pod is `run-task`, not a service.
 - **Done when:** You can name each component and its job, and write a minimal Pod manifest from memory.
 
-## Session 7 · Thu Dec 10 · Pods in depth
+## Session 7 · Thu Dec 10 · Pods in depth (done)
 
+- **Changed on the day:** The second container is `nginx`, named `web`. Restart policy was seen through the restarts in Break it and was not set as a field. For a command that exits at once, `logs --previous` had nothing to return and plain `logs` showed the run.
 - **Learn:** A pod is one network namespace shared by its containers. Labels and selectors. Restart policy. Requests and limits.
 - **Build:** Add a second container to the pod and prove with week 1's tools that both share one IP and `localhost`. Add labels and query with `-l`. Set requests and limits and read them back with `describe`.
 - **Break it:** A bad image tag (ImagePullBackOff), a command that exits (CrashLoopBackOff), and a limit that is too low (OOMKilled). Read each from `describe` and `logs --previous`.
