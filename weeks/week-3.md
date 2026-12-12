@@ -40,7 +40,7 @@ The addon runs ingress-nginx, which its maintainers retired in March 2026. It is
 
 ## Review · Dec 19–20 · 1 hour
 
-From memory, write the full manifest set for `api`: a Deployment with config from a ConfigMap and a Secret, both probes, and a Service. Go through every open topic.
+A working session, not a test. Write the full manifest set for `api`, with `kubectl explain`, your notes, and this repository open: a Deployment with config from a ConfigMap and a Secret, both probes, and a Service. Talk through the choices with Claude along the way, and go through the open topics together.
 
 ## Session 15 · Tue Dec 22 · Gate 3
 
