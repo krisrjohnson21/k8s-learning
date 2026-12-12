@@ -2,7 +2,7 @@
 
 Sessions 6–10, Dec 9–15. Each date is one working day later than first planned, because Gate 1 ran over two days. The weekend review now falls before Session 9.
 
-Three objects carry most of Kubernetes. This week you write each one by hand until you can do it from memory.
+Three objects carry most of Kubernetes. This week you write each one by hand until you can do it on your own, with notes open.
 
 ## Session 6 · Wed Dec 9 · Cluster anatomy and kubectl (done)
 
@@ -11,7 +11,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **Build:** Tour the control-plane pods in `kube-system`. Practice the core verbs: `get`, `describe`, `logs`, `exec`, `explain`, `apply`, `delete`. Load your `api` image into the cluster and write your first Pod manifest using `kubectl explain pod.spec`.
 - **Break it:** Delete the pod. Nothing brings it back. Work out why.
 - **ECS:** The control plane is the part of ECS you never see. A node is a container instance, the kubelet is the ECS agent, and a Pod is a task. A bare Pod is `run-task`, not a service.
-- **Done when:** You can name each component and its job, and write a minimal Pod manifest from memory.
+- **Done when:** You can name each component and its job, and write a minimal Pod manifest on your own, with notes open.
 
 ## Session 7 · Thu Dec 10 · Pods in depth (done)
 
@@ -29,7 +29,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **Build:** Write a Deployment for `api` with 3 replicas. Delete a pod and watch the replacement. Scale it. Build `api` v1, roll it out, watch `rollout status`, look at the ReplicaSets, and `rollout undo`.
 - **Break it:** Roll out an image tag that doesn't exist. Watch the rollout stall while the old pods keep serving. Recover.
 - **ECS:** A Deployment is an ECS service: desired count plus rolling deploys. The pod template is the task definition, but its versions live inside the Deployment's ReplicaSets, not as separate revisions.
-- **Done when:** You can write a Deployment from memory, including how the selector and the template labels must match.
+- **Done when:** You can write a Deployment on your own, with notes open, and explain how the selector and the template labels must match.
 
 ## Session 9 · Mon Dec 14 · Services and DNS
 
@@ -46,7 +46,7 @@ A working session, not a test. In an empty directory, write a Pod and a Deployme
 ## Session 10 · Tue Dec 15 · Gate 2, then write web
 
 - **Gate (75 min):** Five faults in `api` + Redis: bad image tag, crash on start, selector mismatch, wrong `targetPort`, limit too low. You find, fix, and explain each.
-- **Then (45 min):** Write `web`, a tiny page that calls `api` and shows the hit count, under 40 lines. Deploy it with a Deployment and a Service written from memory.
+- **Then (45 min):** Write `web`, a tiny page that calls `api` and shows the hit count, under 40 lines. Deploy it with a Deployment and a Service written on your own, with notes open.
 - **Done when:** The gate is passed and `web` shows a count that goes up.
 
 ## Drill set

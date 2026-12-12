@@ -21,7 +21,7 @@ It starts with what a container is on a Linux machine and ends with deploying, u
 | 3 | Configuration, health probes, storage, ingress |
 | 4 | Operating it: a debugging method, rollouts and scaling, Helm, and a capstone |
 
-The finish line is to deploy the app to an empty cluster without notes, roll out a new version and roll it back, and diagnose the common failures.
+The finish line is to deploy the app to an empty cluster independently, with notes and the built-in documentation open, roll out a new version and roll it back, and diagnose the common failures.
 
 ## What's here
 

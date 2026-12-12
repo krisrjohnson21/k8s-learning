@@ -31,17 +31,17 @@ A working session, not a test. Reread `RUNBOOK.md`, then talk through ten questi
 - **Build:** Tune the strategy on `api` and roll out under a `curl` loop; the target is zero failed requests. Roll out a version that fails readiness, watch it stall, and roll back. Enable metrics-server, read `kubectl top`, add a CPU-based HPA, and trigger it with load.
 - **Break it:** Set `maxUnavailable: 100%` and count the dropped requests. Remove the CPU request and watch the HPA target go `<unknown>`.
 - **ECS:** `minimumHealthyPercent` and `maximumPercent` are these two knobs. The HPA is target-tracking auto scaling. Where it breaks: a stalled rollout is like a tripped deployment circuit breaker, but Kubernetes does not roll back on its own.
-- **Done when:** You can do a rollout with zero dropped requests, and a rollback, from memory.
+- **Done when:** You can do a rollout with zero dropped requests, and a rollback, on your own with notes open.
 
 ## Session 19 · Tue Dec 29 · EKS on paper; capstone rehearsal (slack)
 
-- **Learn (60 min, nothing to build):** What EKS runs for you and what stays yours. The VPC CNI gives a pod a VPC address, like `awsvpc`. The AWS Load Balancer Controller turns an Ingress into an ALB. Pod Identity is the task role. The EBS CSI driver turns a PVC into an EBS volume. Node choices: managed node groups, Fargate, Auto Mode. You fill in an ECS → Kubernetes → EKS table from memory.
-- **Rehearsal (60 min):** Delete the cluster and rebuild the app from an empty directory with notes allowed. Write down every place you had to look something up. That list is tonight's drill.
-- **Done when:** The table is filled in and the lookup list is short enough to close by tomorrow.
+- **Learn (60 min, nothing to build):** What EKS runs for you and what stays yours. The VPC CNI gives a pod a VPC address, like `awsvpc`. The AWS Load Balancer Controller turns an Ingress into an ALB. Pod Identity is the task role. The EBS CSI driver turns a PVC into an EBS volume. Node choices: managed node groups, Fargate, Auto Mode. You fill in an ECS → Kubernetes → EKS table, with notes open.
+- **Rehearsal (60 min):** Delete the cluster and rebuild the app from an empty directory with notes open. Write down every place you had to look something up, and add anything missing to your notes so it is quick to find tomorrow.
+- **Done when:** The table is filled in, and everything on the lookup list is in your notes.
 
 ## Session 20 · Wed Dec 30 · Capstone
 
-- **Part 1 (75 min):** Empty cluster, empty directory, no notes. Deploy `web`, `api`, and Redis with a ConfigMap, a Secret, probes, a PVC, and an Ingress. Roll out a new `api` version and roll it back.
+- **Part 1 (75 min):** Empty cluster, empty directory, notes open. As in the gates, `kubectl explain`, `--help`, your notes, and this repository are allowed, web search is not, and you can ask Claude for a nudge. Deploy `web`, `api`, and Redis with a ConfigMap, a Secret, probes, a PVC, and an Ingress. Roll out a new `api` version and roll it back.
 - **Part 2 (30 min):** Claude injects five faults. You find, fix, and explain each.
 - **Part 3 (15 min):** Retro. Pick what comes next from the after-day-30 list.
 - **Pass:** The app serves through the Ingress, and at least 4 of 5 faults are fixed with the cause explained.

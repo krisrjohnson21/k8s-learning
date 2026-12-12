@@ -4,7 +4,7 @@ Nov 30 – Dec 30, 2026. Twenty-one 2-hour sessions and four 1-hour weekend revi
 
 ## Finish line
 
-On Dec 30, starting from an empty cluster and working without notes, you can:
+On Dec 30, starting from an empty cluster and working on your own with your notes and `kubectl explain` open, you can:
 
 - deploy a small app (`web`, `api`, Redis) with a ConfigMap, a Secret, health probes, persistent storage, and an Ingress
 - roll out a new version and roll it back
