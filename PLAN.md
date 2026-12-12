@@ -30,6 +30,8 @@ On Dec 30, starting from an empty cluster and working without notes, you can:
 
 A session splits into two 1-hour sittings at the Build midpoint.
 
+A weekend review is a collaborative working session with notes open. The week's objects are written again together, and the open topics are talked through.
+
 A topic that needs another pass goes on the "Topics to revisit" list in PROGRESS.md and stays there until you answer it correctly in two separate sessions.
 
 ## Gates
@@ -62,7 +64,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 |---|---|---|
 | 6 | Wed Dec 9 | Cluster anatomy and `kubectl` (done) |
 | 7 | Thu Dec 10 | Pods in depth (done) |
-| 8 | Fri Dec 11 | Deployments |
+| 8 | Fri Dec 11 | Deployments (done) |
 | – | Dec 12–13 | Review (1 hour) |
 | 9 | Mon Dec 14 | Services and DNS |
 | 10 | Tue Dec 15 | **Gate 2**, then write `web` |

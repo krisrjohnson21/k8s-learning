@@ -23,7 +23,7 @@ Nothing new gets added to the app this week. You learn to debug it, change it sa
 
 ## Review · Sun Dec 27 · 1 hour
 
-Reread `RUNBOOK.md`. Answer ten drill questions from any week.
+A working session, not a test. Reread `RUNBOOK.md`, then talk through ten questions from any week with Claude, with the runbook and your notes open.
 
 ## Session 17 · Mon Dec 28 · Rollouts and scaling
 

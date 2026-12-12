@@ -22,8 +22,9 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **ECS:** A multi-container task sharing one ENI. `memoryReservation` and `memory` are request and limit. Where it breaks: Kubernetes restarts the container in place, while ECS replaces the whole task.
 - **Done when:** You can identify those three failures from `kubectl get pods` alone and say where to look next.
 
-## Session 8 · Fri Dec 11 · Deployments
+## Session 8 · Fri Dec 11 · Deployments (done)
 
+- **Changed on the day:** Run in three sittings. The rollout used the existing `api:v1` image with no new build, so `/hits` on `v1` waits for Redis in Session 9. The Deployment keeps both containers and the resource settings from Session 7.
 - **Learn:** A Deployment owns ReplicaSets, and a ReplicaSet owns Pods. Self-healing, rolling updates, rollback.
 - **Build:** Write a Deployment for `api` with 3 replicas. Delete a pod and watch the replacement. Scale it. Build `api` v1, roll it out, watch `rollout status`, look at the ReplicaSets, and `rollout undo`.
 - **Break it:** Roll out an image tag that doesn't exist. Watch the rollout stall while the old pods keep serving. Recover.
@@ -40,7 +41,7 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 
 ## Review · Dec 12–13 · 1 hour
 
-In an empty directory, write a Pod, a Deployment, and a Service from memory and apply them. Go through every open topic.
+A working session, not a test. In an empty directory, write a Pod and a Deployment and apply them, with `kubectl explain`, your notes, and this repository open, and talk through the choices with Claude along the way. Go through the open topics together. The Service joins this exercise after Session 9, which now follows this review.
 
 ## Session 10 · Tue Dec 15 · Gate 2, then write web
 

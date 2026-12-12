@@ -4,10 +4,10 @@
 
 A topic is added when a drill or a gate shows it needs another pass. It comes off the list once it has been answered correctly in two separate sessions.
 
-- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`. Docker writes the file for a container, and the kubelet writes it for a pod. Correct on Dec 9 and Dec 10, and kept on the list for another pass.
-- **The `api` pod compared with the API server.** The API server is `kube-apiserver`, the cluster's front door and the program `kubectl` talks to. The `api` pod is this project's Flask app. Added Dec 9. Correct in 1 of 2 sessions (Dec 10).
-- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. Correct in 1 of 2 sessions (Dec 10).
-- **What the containers in a pod share.** A pod is one network namespace, so its containers share one IP address, one set of ports, and one `localhost`. Each container keeps its own files, from its own image. Added Dec 10. 0 of 2.
+- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`. Docker writes the file for a container, and the kubelet writes it for a pod. Correct on Dec 9, Dec 10, and Dec 11, and kept on the list for one more correct answer.
+- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. Correct on Dec 10 and Dec 11, and kept on the list for another pass.
+- **What the containers in a pod share.** A pod is one network namespace, so its containers share one IP address, one set of ports, and one `localhost`. Each container keeps its own files, from its own image. Added Dec 10. Correct in 1 of 2 sessions (Dec 11).
+- **Labels and where they must match.** A Deployment's `selector.matchLabels` must equal the labels in its `template.metadata.labels`, which is how it recognises its own pods. A selector that matches nothing is not reported as an error. Added Dec 11. 0 of 2.
 
 Completed:
 
@@ -19,6 +19,7 @@ Completed:
 - Dec 8: what `localhost` refers to; published ports compared with traffic between containers on one network.
 - Dec 9: read before replacing; nodes, pods, and containers.
 - Dec 10: who enforces a memory limit.
+- Dec 11: the `api` pod compared with the API server.
 
 ## Gates
 
@@ -32,6 +33,14 @@ Completed:
 ## Session log
 
 Newest first. Three lines per session: what is solid, what to revisit, and what comes next.
+
+### Session 8 · Fri Dec 11 · Deployments
+
+- **Solid:** Rolling deployments. A Deployment keeps a set number of pods running and replaces a deleted one. It moves to a new image a few pods at a time through a new ReplicaSet, and keeps the previous ReplicaSet at 0 for rollback. A rollout of a tag that does not exist stalls with the old pods still serving. The idea carried over from ECS services. Opening drill: 5 of 5.
+- **Revisit:** Labels and where they must match: a Deployment's `selector.matchLabels` and its `template.metadata.labels`.
+- **Next:** The weekend review on Dec 12–13 (1 hour), a working session with notes open: write a Pod and a Deployment together in an empty directory, and go through the open topics. Then Session 9 on Mon Dec 14: Services and DNS.
+
+Lab notes: `manifests/api-deployment.yaml` keeps 3 replicas of the two-container pod. A Deployment's `apiVersion` is `apps/v1`, the group and version that `kubectl explain deployment` prints, and it needs its own `metadata.name`. Names show the ownership chain: Deployment `api`, ReplicaSet `api-7ffc95c6fc`, pods `api-7ffc95c6fc-…`. `kubectl scale` and `kubectl rollout undo` change the cluster and not the file, so the next `kubectl apply` of the file wins; a change meant to last goes in the file, the same model as a Terraform configuration. Commands used: `kubectl get deployments`, `kubectl get replicasets`, `kubectl scale deployment api --replicas=5`, `kubectl rollout status deployment api`, and `kubectl rollout undo deployment api`. The rollout used the existing `api:v1` image, loaded into the node; its `/hits` needs Redis, which arrives in Session 9. The session ran in three sittings. In the drill, "the `api` pod compared with the API server" came off the revisit list.
 
 ### Session 7 · Thu Dec 10 · Pods in depth
 
