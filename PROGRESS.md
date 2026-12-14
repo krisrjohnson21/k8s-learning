@@ -4,10 +4,9 @@
 
 A topic is added when a drill or a gate shows it needs another pass. It comes off the list once it has been answered correctly in two separate sessions.
 
-- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`. Docker writes the file for a container, and the kubelet writes it for a pod. Correct on Dec 9, Dec 10, and Dec 11, and kept on the list for one more correct answer.
-- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. Correct on Dec 10 and Dec 11, and kept on the list for another pass.
-- **What the containers in a pod share.** A pod is one network namespace, so its containers share one IP address, one set of ports, and one `localhost`. Each container keeps its own files, from its own image. Added Dec 10. Correct in 1 of 2 sessions (Dec 11).
-- **Labels and where they must match.** A Deployment's `selector.matchLabels` must equal the labels in its `template.metadata.labels`, which is how it recognises its own pods. A selector that matches nothing is not reported as an error. Added Dec 11. 0 of 2.
+- **Where a container learns which DNS server to ask.** The `nameserver` line in its own `/etc/resolv.conf`. Docker writes the file for a container, and the kubelet writes it for a pod. In a pod the address is `10.96.0.10`, which leads to CoreDNS, a DNS server that runs as a pod in `kube-system`; the node has its own, separate setting. Correct on Dec 9, Dec 10, Dec 11, and Dec 13, and kept on the list to go further into CoreDNS.
+- **The six parts of a cluster.** The API server takes requests and stores them in etcd. The scheduler assigns each new pod to a node. Controllers keep the number of pods matching what was asked for. The kubelet starts a pod's containers on its node. kube-proxy sets up network forwarding on each node. Added Dec 9. Correct on Dec 10, Dec 11, and Dec 13, and kept on the list for another pass.
+- **Labels: the tag and the search.** In a Deployment, `template.metadata.labels` is a tag attached to every pod made from the template, and `selector.matchLabels` is the search the Deployment uses to find those pods, the same search as `kubectl get pods -l app=api`. The two must match so that the Deployment can count its pods against `replicas`. Labels connect a Deployment to its pods; a container belongs to a pod by being listed in the pod's `spec`. Added Dec 11 as "labels and where they must match", and reworked on Dec 13 into the tag and the search. 0 of 2.
 
 Completed:
 
@@ -20,6 +19,7 @@ Completed:
 - Dec 9: read before replacing; nodes, pods, and containers.
 - Dec 10: who enforces a memory limit.
 - Dec 11: the `api` pod compared with the API server.
+- Dec 13: what the containers in a pod share.
 
 ## Gates
 
@@ -33,6 +33,14 @@ Completed:
 ## Session log
 
 Newest first. Three lines per session: what is solid, what to revisit, and what comes next.
+
+### Review · Sun Dec 13
+
+- **Solid:** Writing manifests. A two-container Pod and a three-replica Deployment were written in an empty directory, `review/week-2/`, from `kubectl explain`, reviewed together, and applied. What the containers in a pod share: one IP address, one `localhost`, and one set of ports, with separate files from separate images.
+- **Revisit:** Labels as a tag and a search: `template.metadata.labels` and `selector.matchLabels`. The six parts of a cluster, and where a pod's DNS server address leads (CoreDNS), stay on the list.
+- **Next:** Session 9 on Mon Dec 14: Services and DNS.
+
+Lab notes: the cluster had been stopped since Session 8. After `minikube start -p learn` the three pods had their Friday names and a 46-hour `AGE`, with one restart for each container, because the pod records stay in etcd and the kubelet starts their containers again. `RESTARTS` is the total across a pod's containers. `kubectl delete deployment api` removed the Deployment, its ReplicaSet, and its pods, and nothing was recreated, because no record asked for pods; `Terminating` is the kubelet stopping the containers. Review of `pod.yaml` added the label and the second container before it was applied, each found from what a command would show: `kubectl get pods -l app=api`, and the `READY` column. `kubectl get pods -o wide` shows one IP address for the two-container pod, and `kubectl get pods --show-labels` shows `app=api` on each pod next to a `pod-template-hash` label that the Deployment adds. In `web`, `/etc/resolv.conf` names `10.96.0.10`, which leads to CoreDNS and not to the node's own DNS server. A Deployment whose template label differs from its selector is refused by the API server with "`selector` does not match template `labels`", and the cluster is left unchanged. The Deployment left running is the same as `manifests/api-deployment.yaml`. "What the containers in a pod share" came off the revisit list.
 
 ### Session 8 · Fri Dec 11 · Deployments
 

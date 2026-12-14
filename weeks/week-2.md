@@ -43,6 +43,8 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 
 A working session, not a test. In an empty directory, write a Pod and a Deployment and apply them, with `kubectl explain`, your notes, and this repository open, and talk through the choices with Claude along the way. Go through the open topics together. The Service joins this exercise after Session 9, which now follows this review.
 
+Run on Sun Dec 13 in one sitting, with the files in `review/week-2/`. (done)
+
 ## Session 10 · Tue Dec 15 · Gate 2, then write web
 
 - **Gate (75 min):** Five faults in `api` + Redis: bad image tag, crash on start, selector mismatch, wrong `targetPort`, limit too low. You find, fix, and explain each.
