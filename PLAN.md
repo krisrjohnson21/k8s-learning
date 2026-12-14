@@ -1,6 +1,6 @@
 # Kubernetes in 30 days
 
-Nov 30 – Dec 30, 2026. Twenty-one 2-hour sessions and four 1-hour weekend reviews, about 11 hours a week.
+Nov 30 – Dec 30, 2026. Twenty-one sessions and four weekend reviews. Through Dec 14 a session was planned at 2 hours and a review at 1 hour. From Dec 15 a session is budgeted at 2.5 hours and a weekend review at about 2 hours, about 14 hours a week.
 
 ## Finish line
 
@@ -22,13 +22,13 @@ On Dec 30, starting from an empty cluster and working on your own with your note
 
 | Block | Minutes | What happens |
 |---|---|---|
-| Drill | 10 | Five from-memory questions on everything so far, weighted toward topics still open |
-| Learn | 25 | One concept, mapped to its ECS equivalent. You explain it back. |
-| Build | 60 | You type, and you review it together before applying. Break at the midpoint. |
-| Break it | 15 | Break what you just built and read the symptoms |
+| Drill | 15 | Five from-memory questions on everything so far, weighted toward topics still open |
+| Learn | 30 | One concept, mapped to its ECS equivalent. You explain it back. |
+| Build | 75 | You type, and you review it together before applying. Break at the midpoint. |
+| Break it | 20 | Break what you just built and read the symptoms |
 | Log | 10 | Three lines in PROGRESS.md: what is solid, what to revisit, what comes next |
 
-A session splits into two 1-hour sittings at the Build midpoint.
+The block lengths add up to 2.5 hours. They were revised on Dec 14 from a 2-hour total. A session splits into two sittings of about 75 minutes at the Build midpoint.
 
 A weekend review is a collaborative working session with notes open. The week's objects are written again together, and the open topics are talked through.
 
@@ -66,7 +66,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 | 7 | Thu Dec 10 | Pods in depth (done) |
 | 8 | Fri Dec 11 | Deployments (done) |
 | – | Dec 12–13 | Review (1 hour) |
-| 9 | Mon Dec 14 | Services and DNS |
+| 9 | Mon Dec 14 | Services and DNS (done) |
 | 10 | Tue Dec 15 | **Gate 2**, then write `web` |
 
 ### Week 3: config, health, storage, ingress — [weeks/week-3.md](weeks/week-3.md)
@@ -76,7 +76,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 | 11 | Wed Dec 16 | ConfigMaps and Secrets |
 | 12 | Thu Dec 17 | Probes |
 | 13 | Fri Dec 18 | Storage |
-| – | Dec 19–20 | Review (1 hour) |
+| – | Dec 19–20 | Review (2 hours) |
 | 14 | Mon Dec 21 | Ingress |
 | 15 | Tue Dec 22 | **Gate 3** |
 
@@ -87,7 +87,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 | 16 | Wed Dec 23 | A debugging method; write your runbook |
 | – | Dec 24–25 | Off |
 | 18 | Sat Dec 26 | Helm basics (slack) |
-| – | Sun Dec 27 | Review (1 hour) |
+| – | Sun Dec 27 | Review (2 hours) |
 | 17 | Mon Dec 28 | Rollouts and scaling |
 | 19 | Tue Dec 29 | EKS on paper; capstone rehearsal (slack) |
 | 20 | Wed Dec 30 | **Capstone** |
