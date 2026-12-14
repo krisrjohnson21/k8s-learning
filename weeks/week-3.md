@@ -38,7 +38,7 @@ The app runs. This week it gets everything a real workload needs, one piece per 
 
 The addon runs ingress-nginx, which its maintainers retired in March 2026. It is fine for learning the Ingress API, which has not changed. The successor, Gateway API, is on the after-day-30 list.
 
-## Review · Dec 19–20 · 1 hour
+## Review · Dec 19–20 · 2 hours
 
 A working session, not a test. Write the full manifest set for `api`, with `kubectl explain`, your notes, and this repository open: a Deployment with config from a ConfigMap and a Secret, both probes, and a Service. Talk through the choices with Claude along the way, and go through the open topics together.
 

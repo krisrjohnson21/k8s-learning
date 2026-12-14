@@ -21,7 +21,7 @@ Nothing new gets added to the app this week. You learn to debug it, change it sa
 - **ECS:** No equivalent. The closest thing you know is a Terraform module: inputs go in, resources come out, with release history in place of state.
 - **Done when:** You can read a rendered chart and say what each object is for.
 
-## Review · Sun Dec 27 · 1 hour
+## Review · Sun Dec 27 · 2 hours
 
 A working session, not a test. Reread `RUNBOOK.md`, then talk through ten questions from any week with Claude, with the runbook and your notes open.
 

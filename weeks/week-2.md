@@ -31,8 +31,9 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 - **ECS:** A Deployment is an ECS service: desired count plus rolling deploys. The pod template is the task definition, but its versions live inside the Deployment's ReplicaSets, not as separate revisions.
 - **Done when:** You can write a Deployment on your own, with notes open, and explain how the selector and the template labels must match.
 
-## Session 9 · Mon Dec 14 · Services and DNS
+## Session 9 · Mon Dec 14 · Services and DNS (done)
 
+- **Changed on the day:** Run in three sittings. The `api` Service came first and Redis second. The Redis Service is named `hitcount`, the name `api:v1` already looks up, so no image was rebuilt. Calls were made from the `web` container of an `api` pod in place of a throwaway pod. The NodePort was reached from the Colima VM at the node's address; reaching it from the Mac is left for `web` in Session 10. A look at the `kube-dns` Service in front of CoreDNS was added.
 - **Learn:** A Service is a stable virtual IP and DNS name in front of a changing set of pods, chosen by label. ClusterIP vs. NodePort. It works by port forwarding on every node, the same idea as `-p` in Session 4.
 - **Build:** Deploy Redis (no storage yet) with a Service, and point `api` at it by name. Add a ClusterIP Service for `api` and curl it from a throwaway pod. Add a NodePort and reach it from the laptop.
 - **Break it:** Change one character in the Service selector (no endpoints). Set the wrong `targetPort` (connection refused).
@@ -43,12 +44,12 @@ Three objects carry most of Kubernetes. This week you write each one by hand unt
 
 A working session, not a test. In an empty directory, write a Pod and a Deployment and apply them, with `kubectl explain`, your notes, and this repository open, and talk through the choices with Claude along the way. Go through the open topics together. The Service joins this exercise after Session 9, which now follows this review.
 
-Run on Sun Dec 13 in one sitting, with the files in `review/week-2/`. (done)
+Run on Sun Dec 13 in one sitting, in a scratch directory that was not kept. (done)
 
 ## Session 10 · Tue Dec 15 · Gate 2, then write web
 
-- **Gate (75 min):** Five faults in `api` + Redis: bad image tag, crash on start, selector mismatch, wrong `targetPort`, limit too low. You find, fix, and explain each.
-- **Then (45 min):** Write `web`, a tiny page that calls `api` and shows the hit count, under 40 lines. Deploy it with a Deployment and a Service written on your own, with notes open.
+- **Gate (90 min):** Five faults in `api` + Redis: bad image tag, crash on start, selector mismatch, wrong `targetPort`, limit too low. You find, fix, and explain each.
+- **Then (60 min):** Write `web`, a tiny page that calls `api` and shows the hit count, under 40 lines. Deploy it with a Deployment and a Service written on your own, with notes open.
 - **Done when:** The gate is passed and `web` shows a count that goes up.
 
 ## Drill set
