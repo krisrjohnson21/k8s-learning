@@ -67,7 +67,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 | 8 | Fri Dec 11 | Deployments (done) |
 | – | Dec 12–13 | Review (1 hour) |
 | 9 | Mon Dec 14 | Services and DNS (done) |
-| 10 | Tue Dec 15 | **Gate 2**, then write `web` |
+| 10 | Tue Dec 15 | **Gate 2** (passed), then write `web` (done) |
 
 ### Week 3: config, health, storage, ingress — [weeks/week-3.md](weeks/week-3.md)
 

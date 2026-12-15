@@ -46,8 +46,9 @@ A working session, not a test. In an empty directory, write a Pod and a Deployme
 
 Run on Sun Dec 13 in one sitting, in a scratch directory that was not kept. (done)
 
-## Session 10 · Tue Dec 15 · Gate 2, then write web
+## Session 10 · Tue Dec 15 · Gate 2, then write web (done)
 
+- **Changed on the day:** Run in two sittings. The gate's ten-question drill was the day's drill, asked in two halves. The faults were made in the cluster in two rounds, two and then three, and the files in `manifests/` were left as known-good copies. `web` is a Flask program on port 8000 behind a `ClusterIP` Service on port 80, viewed from the Mac with `kubectl port-forward`. `api` was rebuilt as `api:v2` so that `/hits` returns the number alone.
 - **Gate (90 min):** Five faults in `api` + Redis: bad image tag, crash on start, selector mismatch, wrong `targetPort`, limit too low. You find, fix, and explain each.
 - **Then (60 min):** Write `web`, a tiny page that calls `api` and shows the hit count, under 40 lines. Deploy it with a Deployment and a Service written on your own, with notes open.
 - **Done when:** The gate is passed and `web` shows a count that goes up.

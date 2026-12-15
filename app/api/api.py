@@ -11,7 +11,7 @@ def healthz():
 @app.get('/hits')
 def get_hits():
     hits = r.incr('hits')
-    return f"hits: {hits}\n"
+    return f"{hits}"
 
 @app.get('/reset')
 def reset_hits():

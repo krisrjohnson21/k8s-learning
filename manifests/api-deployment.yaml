@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: api
-          image: api:v1
+          image: api:v2
           ports:
             - containerPort: 8080
           resources:
