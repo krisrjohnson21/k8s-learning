@@ -12,11 +12,35 @@ spec:
       labels:
         app: api
     spec:
+      volumes:
+        - name: config
+          configMap:
+            name: api-config
       containers:
         - name: api
-          image: api:v2
+          image: api:v4
           ports:
             - containerPort: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
+          env:
+            - name: REDIS_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: api-config
+                  key: REDIS_HOST
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: api-config
+                  key: GREETING
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-auth
+                  key: REDIS_PASSWORD
           resources:
             limits:
               memory: "128Mi"

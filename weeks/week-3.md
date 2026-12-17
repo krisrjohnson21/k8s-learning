@@ -4,8 +4,9 @@ Sessions 11–15, Dec 16–22. Each date is one working day later than first pla
 
 The app runs. This week it gets everything a real workload needs, one piece per session.
 
-## Session 11 · Wed Dec 16 · ConfigMaps and Secrets
+## Session 11 · Wed Dec 16 · ConfigMaps and Secrets (done)
 
+- **Changed on the day:** Run in several sittings. The greeting was delivered both ways, as a variable and as a file from the ConfigMap mounted at `/config`, so that one change could be compared inside one running container. `api` was rebuilt as `api:v3` and then `api:v4`, and a `/greeting` route was added that reads the mounted file. The Secret was written with `stringData` and read back in base64. Redis takes its password through `args` and `$(REDIS_PASSWORD)`.
 - **Learn:** Config lives outside the image. It arrives as environment variables or as mounted files. A Secret is base64, not encryption. Environment variables need a pod restart to change; mounted files update in place.
 - **Build:** Move `api`'s Redis address and a greeting into a ConfigMap. Put a Redis password in a Secret and use it in both Redis and `api`. Mount one value as a file. Apply a change with `rollout restart`.
 - **Break it:** Reference a key that doesn't exist (CreateContainerConfigError) and read the cause from `describe`.

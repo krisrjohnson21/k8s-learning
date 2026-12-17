@@ -1,9 +1,10 @@
 from flask import Flask
 import redis
+import os
 
 app = Flask(__name__)
-r = redis.Redis(host='hitcount', port=6379)
-
+r = redis.Redis(host=os.environ['REDIS_HOST'], port=6379, password=os.environ['REDIS_PASSWORD'])
+    
 @app.get('/healthz')
 def healthz():
     return "ok\n"
@@ -12,6 +13,10 @@ def healthz():
 def get_hits():
     hits = r.incr('hits')
     return f"{hits}"
+
+@app.get('/greeting')
+def greeting():
+    return open('/config/GREETING').read() + "\n"
 
 @app.get('/reset')
 def reset_hits():

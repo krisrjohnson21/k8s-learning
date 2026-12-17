@@ -15,5 +15,12 @@ spec:
       containers:
         - name: redis
           image: redis:8
+          args: ["--requirepass", "$(REDIS_PASSWORD)"]
           ports:
             - containerPort: 6379
+          env:
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: redis-auth
+                  key: REDIS_PASSWORD

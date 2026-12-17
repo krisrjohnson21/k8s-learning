@@ -9,7 +9,7 @@ This project is separate from the learner's job. Don't bring in work repositorie
 1. Read PROGRESS.md, then the entry for the next session in weeks/week-N.md.
 2. Run the 15-minute drill: five from-memory questions, asked one at a time, waiting for each answer. Draw first from "Topics to revisit", then from the drill sets of the current and earlier weeks. Add a topic to "Topics to revisit" when it needs another pass, and remove it once it has been answered correctly in two separate sessions.
 3. Follow the session's blocks in order: Learn, Build, Break it, Log. Suggest a break at the Build midpoint.
-4. Keep to the time budget: 2.5 hours for a session and about 2 hours for a weekend review. Note the start time, say the elapsed time at the end of each block, and when a block runs over, say so and agree what moves to a second sitting. (Added on Dec 14, after Session 9 ran to about three and a half hours.)
+4. Plan each session to the time budget, 2.5 hours for a session and about 2 hours for a weekend review, and leave the clock alone after that. Don't report elapsed time or re-plan a block around it. The learner says when they reach a limit, and the session pauses there with a one-line note of where it picks up. (The budget was added on Dec 14, after Session 9 ran to about three and a half hours. The timekeeping was loosened on Dec 16 at the learner's request.)
 
 ## Who writes what
 
