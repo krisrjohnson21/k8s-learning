@@ -73,7 +73,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 
 | # | Date | Topic |
 |---|---|---|
-| 11 | Wed Dec 16 | ConfigMaps and Secrets |
+| 11 | Wed Dec 16 | ConfigMaps and Secrets (done) |
 | 12 | Thu Dec 17 | Probes |
 | 13 | Fri Dec 18 | Storage |
 | – | Dec 19–20 | Review (2 hours) |
