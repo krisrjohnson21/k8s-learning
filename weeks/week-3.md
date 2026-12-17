@@ -13,8 +13,9 @@ The app runs. This week it gets everything a real workload needs, one piece per 
 - **ECS:** `environment` and `secrets` in the container definition. Where it breaks: a Kubernetes Secret is stored inside the cluster, not in Secrets Manager or SSM.
 - **Done when:** For any config change, you can say whether running pods will see it, and why.
 
-## Session 12 · Thu Dec 17 · Probes
+## Session 12 · Thu Dec 17 · Probes (done)
 
+- **Changed on the day:** `web` has both probes on `/healthz`, port 8000. Break it used `web`: readiness on a path that does not exist covered both the not-Ready pod and the rollout that waits, and liveness on port 80 gave the restart loop. The empty `Endpoints` line was seen in Build, when Redis was scaled to 0 and the `api` pods left the Service. `api` was rebuilt as `api:v5`.
 - **Learn:** Readiness decides whether a pod gets traffic. Liveness decides whether it gets restarted. Startup holds the other two off while the app boots. A wrong liveness probe does real damage.
 - **Build:** Add `/readyz` to `api`, failing when Redis is unreachable. Add readiness and liveness probes to `api` and `web`. Stop Redis and watch `api` leave the Service endpoints without restarting.
 - **Break it:** Liveness on the wrong port (restart loop). Readiness on the wrong path (Running, 0/1 Ready, empty Service). Roll out a version that fails readiness and watch the rollout wait.

@@ -9,6 +9,14 @@ r = redis.Redis(host=os.environ['REDIS_HOST'], port=6379, password=os.environ['R
 def healthz():
     return "ok\n"
 
+@app.get('/readyz')
+def readyz():
+    try:
+        r.ping()
+        return "ready\n"
+    except redis.exceptions.RedisError:
+        return "redis unreachable\n", 503
+
 @app.get('/hits')
 def get_hits():
     hits = r.incr('hits')
