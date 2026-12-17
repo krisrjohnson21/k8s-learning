@@ -18,13 +18,7 @@ spec:
             name: api-config
       containers:
         - name: api
-          image: api:v4
-          ports:
-            - containerPort: 8080
-          volumeMounts:
-            - name: config
-              mountPath: /config
-              readOnly: true
+          image: api:v5
           env:
             - name: REDIS_HOST
               valueFrom:
@@ -41,6 +35,20 @@ spec:
                 secretKeyRef:
                   name: redis-auth
                   key: REDIS_PASSWORD
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /config
+              readOnly: true
           resources:
             limits:
               memory: "128Mi"
