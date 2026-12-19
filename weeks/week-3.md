@@ -22,8 +22,9 @@ The app runs. This week it gets everything a real workload needs, one piece per 
 - **ECS:** Readiness is the ALB target health check. Liveness is the container `healthCheck`. Startup is `startPeriod` or the health check grace period.
 - **Done when:** Given "restarts climbing" or "0/1 Ready", you can name the probe responsible.
 
-## Session 13 · Fri Dec 18 · Storage
+## Session 13 · Fri Dec 18 · Storage (done)
 
+- **Changed on the day:** Run in two sittings, on Dec 18 and Dec 19. The loss of Redis's data was taken from the three times the count had restarted earlier in the week. When the StatefulSet replaced the Deployment, the Deployment was deleted and its file removed, and the first claim was then deleted to show its volume going with it. Break it used a scratch claim and a scratch pod in `/tmp`, asking for a class named `fast`.
 - **Learn:** A container's filesystem dies with it. A PersistentVolumeClaim asks for storage, and a StorageClass provisions it. A StatefulSet gives each replica a stable name and its own claim.
 - **Build:** Prove Redis loses its data when the pod is deleted. Add a PVC, mount it, and prove the data survives. Then convert Redis to a one-replica StatefulSet with a `volumeClaimTemplate`.
 - **Break it:** Ask for a StorageClass that doesn't exist. The PVC stays Pending, so the pod stays Pending. Read the chain from `describe`.
