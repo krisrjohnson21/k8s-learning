@@ -76,7 +76,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 | 11 | Wed Dec 16 | ConfigMaps and Secrets (done) |
 | 12 | Thu Dec 17 | Probes (done) |
 | 13 | Fri Dec 18 | Storage (done on Dec 19) |
-| – | Dec 19–20 | Review (2 hours) |
+| – | Dec 19–20 | Review (2 hours) (done) |
 | 14 | Mon Dec 21 | Ingress |
 | 15 | Tue Dec 22 | **Gate 3** |
 
