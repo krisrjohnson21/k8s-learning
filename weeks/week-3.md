@@ -31,8 +31,9 @@ The app runs. This week it gets everything a real workload needs, one piece per 
 - **ECS:** An EBS or EFS volume in a task definition. Where it breaks: the claim is its own object with its own lifecycle, and it outlives the pod.
 - **Done when:** You can explain Pod → PVC → PV → StorageClass, and say what survives deleting the pod, the StatefulSet, and the PVC.
 
-## Session 14 · Mon Dec 21 · Ingress
+## Session 14 · Mon Dec 21 · Ingress (done)
 
+- **Changed on the day:** The rules send `/` to `web`, and `/hits` and `/greeting` to `api`, in place of an `/api` prefix, because the controller passes paths through unchanged and rewriting them is outside this plan. The controller was reached from the laptop with `kubectl port-forward` to its Service. The controller's 404 was met first by accident, when the file held one rule. The 502 appeared only after a `web` pod was replaced, because the controller works from its own copy of a Service's endpoints.
 - **Learn:** An Ingress is a set of HTTP routing rules. An ingress controller is the proxy that carries them out.
 - **Build:** Enable minikube's `ingress` addon. Write an Ingress that sends `/` to `web` and `/api` to `api`. Trace one request from the laptop through the controller pod, the Service, and the pod, reading the logs at each hop.
 - **Break it:** A path with no rule (404), a wrong `targetPort` (502), and a Service with no ready pods (503). Learn to tell them apart.
