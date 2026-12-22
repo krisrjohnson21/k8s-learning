@@ -78,7 +78,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 | 13 | Fri Dec 18 | Storage (done on Dec 19) |
 | – | Dec 19–20 | Review (2 hours) (done) |
 | 14 | Mon Dec 21 | Ingress (done) |
-| 15 | Tue Dec 22 | **Gate 3** |
+| 15 | Tue Dec 22 | **Gate 3** (passed), then the app rebuilt from one command (done) |
 
 ### Week 4: operate it — [weeks/week-4.md](weeks/week-4.md)
 
