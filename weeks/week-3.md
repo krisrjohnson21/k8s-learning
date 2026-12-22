@@ -48,8 +48,9 @@ Changed on the day: run in two short sittings. The manifest set was written on D
 
 A working session, not a test. Write the full manifest set for `api`, with `kubectl explain`, your notes, and this repository open: a Deployment with config from a ConfigMap and a Secret, both probes, and a Service. Talk through the choices with Claude along the way, and go through the open topics together.
 
-## Session 15 · Tue Dec 22 · Gate 3
+## Session 15 · Tue Dec 22 · Gate 3 (done)
 
+- **Changed on the day:** The gate's ten-question drill was the day's drill, asked in two halves. The faults were made in the cluster in two rounds, two and then three, and the files in `manifests/` were left as known-good copies. The Pending claim was a new one, `web-cache`, on a volume added to `web`, so that Redis's claim and its data were left alone. Putting the manifests in order meant removing `api-pod.yaml`. The rebuild also needed the `ingress` addon and the two images set up again by hand, because the manifests do not carry them.
 - **Gate (90 min):** The full stack (`web`, `api`, Redis, Ingress) with five faults from weeks 2 and 3: missing Secret key, failing readiness probe, Pending PVC, wrong `targetPort`, Ingress pointing at the wrong Service. You find, fix, and explain each.
 - **Then (30 min):** Put every manifest in order under `manifests/`. Delete the cluster and bring the whole app back with one `kubectl apply -f manifests/`.
 - **Done when:** The gate is passed and the app comes back from a single command.
