@@ -84,7 +84,7 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 
 | # | Date | Topic |
 |---|---|---|
-| 16 | Wed Dec 23 | A debugging method; write your runbook |
+| 16 | Wed Dec 23 | A debugging method; the runbook (done) |
 | – | Dec 24–25 | Off |
 | 18 | Sat Dec 26 | Helm basics (slack) |
 | – | Sun Dec 27 | Review (2 hours) |

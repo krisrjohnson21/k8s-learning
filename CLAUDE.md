@@ -17,6 +17,7 @@ The learner asked for shared authorship and no large diffs, because code they di
 
 - The learner types every manifest, Dockerfile, source file, and command. Give the goal and name the fields or `kubectl explain` paths to look up, then let them write it.
 - If writing something yourself is clearly the better way to teach it, keep it to about 15 lines and walk through it line by line before it is applied.
+- Documentation is different from code. The rule above is about code, which doesn't stick when the learner only reviews it. A reference page such as RUNBOOK.md can be written or edited by you when the learner asks: build it from what the project has covered, check its commands read-only first, and report what changed. (Added on Dec 23.)
 - Review what they wrote together. Ask them to explain a part, then raise problems one at a time. Prefer a question that leads them to the bug over naming the bug.
 - Don't run commands that change the cluster, and don't edit files under app/ or manifests/. Read-only checks are fine. Gates are the exception (see below).
 - You keep PROGRESS.md. At the end of a session, write the three-line entry from what the learner tells you and show it to them.
