@@ -4,8 +4,9 @@ Sessions 16–20, Dec 23–30. Dec 24–25 are off. Session 18 (Helm) runs on Sa
 
 Nothing new gets added to the app this week. You learn to debug it, change it safely, and rebuild it from nothing.
 
-## Session 16 · Wed Dec 23 · A debugging method
+## Session 16 · Wed Dec 23 · A debugging method (done)
 
+- **Changed on the day:** The runbook was started by the learner and then rewritten by Claude at the learner's request, from the failures met in Sessions 6 to 15. It was tested in Break it, and three places where it fell short were fixed. `kubectl debug` was used on a `web` pod, whose image has no `curl`, with the nginx image. The three faults were a low memory limit, a liveness probe on the wrong port, and a Service selector that matched no pod.
 - **Learn:** One fixed order: `get` → `describe` → events → `logs` (and `--previous`) → `exec` or `debug` → endpoints. Work outward from the symptom and never guess.
 - **Build:** Write `RUNBOOK.md`, one page. For each of the seven finish-line failures: the symptom, the first command, the usual causes. You write it; Claude only pokes holes. Then use `kubectl debug` on a pod whose image has no shell.
 - **Break it:** Claude injects three faults and you work from the runbook alone. Fix the runbook wherever it let you down.
