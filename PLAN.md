@@ -1,10 +1,10 @@
 # Kubernetes in 30 days
 
-Nov 30 – Dec 30, 2026. Twenty-one sessions and four weekend reviews. Through Dec 14 a session was planned at 2 hours and a review at 1 hour. From Dec 15 a session is budgeted at 2.5 hours and a weekend review at about 2 hours, about 14 hours a week.
+Nov 30, 2026 – Jan 3, 2027. The plan was written to end on Dec 30, and on Dec 28 the capstone moved to Sun Jan 3. Twenty-one sessions and four weekend reviews. Through Dec 14 a session was planned at 2 hours and a review at 1 hour. From Dec 15 a session is budgeted at 2.5 hours and a weekend review at about 2 hours, about 14 hours a week.
 
 ## Finish line
 
-On Dec 30, starting from an empty cluster and working on your own with your notes and `kubectl explain` open, you can:
+On Jan 3, starting from an empty cluster and working on your own with your notes and `kubectl explain` open, you can:
 
 - deploy a small app (`web`, `api`, Redis) with a ConfigMap, a Secret, health probes, persistent storage, and an Ingress
 - roll out a new version and roll it back
@@ -86,13 +86,16 @@ Session 1 ran a day early, which made room for one extra session this week. The 
 |---|---|---|
 | 16 | Wed Dec 23 | A debugging method; the runbook (done) |
 | – | Dec 24–25 | Off |
-| 18 | Sat Dec 26 | Helm basics (slack) |
-| – | Sun Dec 27 | Review (2 hours) |
-| 17 | Mon Dec 28 | Rollouts and scaling |
-| 19 | Tue Dec 29 | EKS on paper; capstone rehearsal (slack) |
-| 20 | Wed Dec 30 | **Capstone** |
+| 18 | Mon Dec 28 | Helm basics (slack) (done) |
+| – | Mon Dec 28 | Review (2 hours) (done) |
+| – | Tue Dec 29 | Off |
+| 17 | Wed Dec 30 | Rollouts and scaling |
+| 19 | Thu Dec 31 | EKS on paper (slack) |
+| – | Fri Jan 1 | Off |
+| 19 | Sat Jan 2 | Capstone rehearsal (1 hour) |
+| 20 | Sun Jan 3 | **Capstone** |
 
-Session 18 (Helm basics) runs on Sat Dec 26, ahead of Session 17, so that no other date moves. It builds only on Deployments and Services.
+Session 18 (Helm basics) runs ahead of Session 17. It builds only on Deployments and Services. Session 18 and the review were planned for Dec 26 and Dec 27 and both ran on Mon Dec 28. On that day Session 17 was moved to Wed Dec 30 and the capstone from Wed Dec 30 to Sun Jan 3. Session 19 was split: EKS on paper is on Thu Dec 31, and the capstone rehearsal is on Sat Jan 2, the day before the capstone.
 
 ## Setup
 
@@ -113,6 +116,7 @@ CLAUDE.md      the working rules; Claude loads it when a session starts in this 
 labs/          week 1 scratch notes (from Session 1)
 app/           api and web source (from Session 2)
 manifests/     your manifests (from Session 6)
+charts/        your Helm chart for api (Session 18)
 RUNBOOK.md     your debugging runbook (Session 16)
 ```
 
