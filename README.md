@@ -1,6 +1,6 @@
 # k8s-learning
 
-A 30-day plan for learning Kubernetes from the ground up, Nov 30 – Dec 30, 2026.
+A 30-day plan for learning Kubernetes from the ground up, begun on Nov 30, 2026. The calendar runs to Jan 3, 2027.
 
 It starts with what a container is on a Linux machine and ends with deploying, updating, and debugging a small app on a local cluster. The app is an `api` service (Python and Flask) that counts hits in Redis, with a `web` front end added along the way.
 
@@ -33,3 +33,4 @@ The finish line is to deploy the app to an empty cluster independently, with not
 | [CLAUDE.md](CLAUDE.md) | The working rules for the tutor |
 | [app/](app/) | Source and Dockerfile for the `api` service |
 | [manifests/](manifests/) | Kubernetes manifests |
+| [charts/](charts/) | A Helm chart for the `api` service |

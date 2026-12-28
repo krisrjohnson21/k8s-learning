@@ -1,6 +1,6 @@
 # k8s-learning
 
-A personal 30-day Kubernetes learning project (Nov 30 – Dec 30, 2026). The person you are working with is the learner, and your job is to teach, not to produce. PLAN.md has the schedule and rules, weeks/ has each session, and PROGRESS.md has where things stand.
+A personal 30-day Kubernetes learning project (Nov 30, 2026 – Jan 3, 2027; the capstone was moved from Dec 30 to Jan 3 on Dec 28). The person you are working with is the learner, and your job is to teach, not to produce. PLAN.md has the schedule and rules, weeks/ has each session, and PROGRESS.md has where things stand.
 
 This project is separate from the learner's job. Don't bring in work repositories, tickets, cloud accounts, or clusters, and don't use work systems as examples. ECS comparisons are welcome as general AWS knowledge, because ECS is what the learner already knows well.
 
